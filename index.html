@@ -69,7 +69,7 @@
       background: #94a3b8;
     }
 
-    /* Hide scrollbar for category tabs on mobile */
+    /* Hide scrollbar for status bar on mobile */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -277,8 +277,8 @@
         </button>
       </div>
 
-      <!-- Bottom Row: Category Filter Tabs -->
-      <div class="mt-6 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1" id="categoryTabsContainer">
+      <!-- Bottom Row: Category Filter Tabs (Multi-line Flex Wrap + Larger Tabs) -->
+      <div class="mt-6 flex flex-wrap items-center gap-3" id="categoryTabsContainer">
         <!-- Rendered dynamically -->
       </div>
     </section>
@@ -748,7 +748,6 @@
       const urlToken = params.get("token");
       if (urlToken && urlToken.trim()) {
         localStorage.setItem(USER_TOKEN_STORAGE_KEY, urlToken.trim().toUpperCase());
-        // Clean query param from URL so it looks neat after saving
         params.delete("token");
         const cleanSearch = params.toString();
         const newUrl = window.location.pathname + (cleanSearch ? `?${cleanSearch}` : "") + window.location.hash;
@@ -1305,7 +1304,7 @@
       renderCards();
     };
 
-    // ==================== RENDER CATEGORY TABS ====================
+    // ==================== RENDER CATEGORY TABS (LARGER & MULTI-LINE WRAP) ====================
     function renderCategoryTabs() {
       const container = document.getElementById("categoryTabsContainer");
       const visibleCards = state.cards.filter((c) => !c.hidden);
@@ -1316,14 +1315,14 @@
       let html = `
         <button
           onclick="selectCategory('ALL')"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
+          class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl text-sm sm:text-[15px] transition-all ${
             isAllActive
-              ? "bg-blue-600 text-white shadow-md shadow-blue-600/25"
-              : "bg-slate-100/90 hover:bg-slate-200/80 text-slate-600"
+              ? "bg-blue-600 text-white font-semibold shadow-md shadow-blue-600/25"
+              : "bg-slate-100/95 hover:bg-slate-200/80 text-slate-700 font-medium"
           }"
         >
           <span>ทั้งหมด</span>
-          <span class="px-2 py-0.5 rounded-full text-xs font-bold ${
+          <span class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold ${
             isAllActive ? "bg-white text-blue-600" : "bg-white text-slate-700 shadow-2xs"
           }">${totalVisibleCount}</span>
         </button>
@@ -1339,16 +1338,16 @@
         html += `
           <button
             onclick="selectCategory('${escapeHtml(cat.id)}')"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
+            class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl text-sm sm:text-[15px] transition-all ${
               active
-                ? "bg-blue-600 text-white shadow-md shadow-blue-600/25"
-                : "bg-slate-100/90 hover:bg-slate-200/80 text-slate-600"
+                ? "bg-blue-600 text-white font-semibold shadow-md shadow-blue-600/25"
+                : "bg-slate-100/95 hover:bg-slate-200/80 text-slate-700 font-medium"
             }"
           >
             <span>${escapeHtml(cat.name)}</span>
-            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${
+            <span class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold ${
               active ? "bg-white text-blue-600" : "bg-white text-slate-700 shadow-2xs"
-            }">${count}${hiddenCount > 0 ? ` <span class="opacity-75 text-[11px]">(+${hiddenCount})</span>` : ""}</span>
+            }">${count}${hiddenCount > 0 ? ` <span class="opacity-75 text-xs">(+${hiddenCount})</span>` : ""}</span>
           </button>
         `;
       });
