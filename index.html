@@ -95,7 +95,7 @@
           <span id="lastUpdatedText" class="text-slate-200 font-medium">-</span>
         </div>
         <div id="activeUserTokenBadge" class="hidden items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs shrink-0">
-          <i class="fa-solid fa-shield-check"></i>
+          <i class="fa-solid fa-circle-check"></i>
           <span id="activeUserTokenLabel">Verified User</span>
         </div>
       </div>
@@ -118,82 +118,80 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
     <!-- White Glass Panel Header -->
-    <section class="bg-white/95 backdrop-blur-xl text-slate-900 rounded-2xl shadow-2xl border border-white/40 p-5 sm:p-7 transition-all">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <!-- Brand / Two-Tone Title -->
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold tracking-wide mb-2.5">
-            <i class="fa-solid fa-sparkles"></i>
-            <span>Beyond Service Generation</span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight">
-            <span class="text-slate-900">Smart Home</span>
-            <span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 bg-clip-text text-transparent">Operations Hub</span>
-          </h1>
-          <p class="text-slate-600 text-sm sm:text-base mt-1 font-normal">
+    <section class="bg-white/95 backdrop-blur-xl text-slate-900 rounded-3xl shadow-2xl border border-white/50 p-6 sm:p-8 transition-all">
+      <!-- Top Title & Inline Tagline -->
+      <div>
+        <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight leading-tight">
+          <span class="text-slate-900">Smart Home</span>
+          <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Operations Hub</span>
+        </h1>
+        <div class="mt-2.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50/90 border border-blue-200 text-blue-600 text-xs sm:text-sm font-medium">
+            Beyond Service Generation
+          </span>
+          <span class="text-slate-500 text-sm sm:text-base font-normal">
             ศูนย์รวมลิงก์ระบบงาน Smart Home
-          </p>
-        </div>
-
-        <!-- Search & View Mode Switcher -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
-          <!-- Search Box -->
-          <div class="relative flex-1 sm:w-80">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-            <input
-              type="text"
-              id="searchInput"
-              oninput="handleSearch(this.value)"
-              placeholder="ค้นหาชื่อระบบ, คำอธิบาย, กลุ่มงาน..."
-              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-100/90 hover:bg-slate-100 focus:bg-white text-slate-900 placeholder-slate-400 text-sm border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
-            />
-            <button
-              id="clearSearchBtn"
-              onclick="clearSearch()"
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-sm"
-              title="ล้างคำค้นหา"
-            >
-              <i class="fa-solid fa-circle-xmark"></i>
-            </button>
-          </div>
-
-          <!-- View Switcher: List / Grid (Default: List) -->
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0 self-start sm:self-auto" role="group" aria-label="สลับมุมมอง">
-            <button
-              type="button"
-              id="btnViewList"
-              onclick="setViewMode('list')"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all"
-            >
-              <i class="fa-solid fa-list-ul"></i>
-              <span>แบบรายการ (List)</span>
-            </button>
-            <button
-              type="button"
-              id="btnViewGrid"
-              onclick="setViewMode('grid')"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all"
-            >
-              <i class="fa-solid fa-grip"></i>
-              <span>แบบกริด (Grid)</span>
-            </button>
-          </div>
+          </span>
         </div>
       </div>
 
-      <!-- Category Filter Tabs -->
-      <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between gap-3">
-        <div id="categoryTabsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 flex-1">
-          <!-- Rendered dynamically -->
+      <!-- Middle Row: Search Bar + View Toggle + Quick Add Button -->
+      <div class="mt-6 flex flex-col md:flex-row items-stretch md:items-center justify-center gap-3 max-w-4xl mx-auto">
+        <!-- Search Box -->
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="ค้นหาชื่อระบบ, คำอธิบาย หรือกลุ่มงาน..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm border border-slate-200/90 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-sm"
+            title="ล้างคำค้นหา"
+          >
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
         </div>
+
+        <!-- View Mode Toggle Button (Default: List -> shows 'แบบกริด' to switch) -->
+        <button
+          type="button"
+          id="viewToggleBtn"
+          onclick="toggleViewMode()"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 shadow-sm text-sm font-medium shrink-0 transition-all"
+          title="สลับมุมมองระหว่างแบบรายการและแบบกริด"
+        >
+          <i class="fa-solid fa-table-cells-large text-slate-500"></i>
+          <span>แบบกริด</span>
+        </button>
+
+        <!-- Quick Add Link Button (Visible in Admin Mode) -->
+        <button
+          type="button"
+          id="headerAddCardBtn"
+          onclick="openCardModal()"
+          class="hidden items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-md shadow-amber-500/25 shrink-0 transition-all"
+        >
+          <i class="fa-solid fa-plus"></i>
+          <span>เพิ่มลิงก์ใหม่</span>
+        </button>
+      </div>
+
+      <!-- Bottom Row: Category Filter Tabs -->
+      <div class="mt-6 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1" id="categoryTabsContainer">
+        <!-- Rendered dynamically -->
       </div>
     </section>
 
     <!-- Admin Control Toolbar (Visible only when Admin Mode is unlocked) -->
-    <section id="adminToolbar" class="hidden bg-slate-900/95 border border-amber-500/40 rounded-2xl p-4 shadow-xl">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center">
+    <section id="adminToolbar" class="hidden bg-slate-900/95 border border-amber-500/40 rounded-2xl p-4 sm:p-5 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0">
             <i class="fa-solid fa-shield-halved"></i>
           </span>
           <div>
@@ -528,40 +526,27 @@
       <div class="p-6 space-y-6 max-h-[82vh] overflow-y-auto">
         <!-- Generate Token Form -->
         <form onsubmit="generateUserToken(event)" class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-medium text-slate-300 mb-1">ชื่อผู้ใช้งาน / สาขา / แผนก <span class="text-rose-400">*</span></label>
               <input
                 type="text"
                 id="tokenUserNameInput"
                 required
-                placeholder="เช่น สาขาระยอง - CSO01"
-                class="w-full px-3 py-2 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-emerald-500 outline-none text-sm"
+                placeholder="เช่น JEEP_HQ หรือ สาขาระยอง"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-emerald-500 outline-none text-sm"
               />
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1">สิทธิ์ / ประเภทการใช้งาน</label>
-              <select
-                id="tokenRoleInput"
-                class="w-full px-3 py-2 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-emerald-500 outline-none text-sm"
-              >
-                <option value="User (ผู้ใช้งานทั่วไป)">User (ผู้ใช้งานทั่วไป)</option>
-                <option value="Branch Staff (เจ้าหน้าที่สาขา)">Branch Staff (เจ้าหน้าที่สาขา)</option>
-                <option value="Supervisor (หัวหน้างาน)">Supervisor (หัวหน้างาน)</option>
-                <option value="API / Extension">API / Extension</option>
-              </select>
             </div>
 
             <div>
               <label class="block text-xs font-medium text-slate-300 mb-1">อายุการใช้งาน Token</label>
               <select
                 id="tokenExpiryInput"
-                class="w-full px-3 py-2 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-emerald-500 outline-none text-sm"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-emerald-500 outline-none text-sm"
               >
-                <option value="0">ไม่มีวันหมดอายุ (Lifetime)</option>
+                <option value="0" selected>ไม่มีวันหมดอายุ (Lifetime)</option>
                 <option value="7">7 วัน</option>
-                <option value="30" selected>30 วัน</option>
+                <option value="30">30 วัน</option>
                 <option value="90">90 วัน</option>
                 <option value="365">365 วัน (1 ปี)</option>
               </select>
@@ -569,21 +554,13 @@
           </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-            <div class="flex items-center gap-2 text-xs text-slate-400">
-              <span>รูปแบบ Token:</span>
-              <select
-                id="tokenFormatInput"
-                class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 border border-slate-300 text-xs outline-none"
-              >
-                <option value="SH">SH-XXXX-XXXX-XXXX</option>
-                <option value="HEX">Hex 32-Characters</option>
-                <option value="UUID">UUID v4</option>
-              </select>
-            </div>
+            <p class="text-xs text-slate-400">
+              <i class="fa-solid fa-hashtag text-emerald-400 mr-1"></i>รูปแบบ Token: <code class="text-emerald-300 font-mono">SH-XXXX-XXXX</code>
+            </p>
 
             <button
               type="submit"
-              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-600/20 transition-all"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-600/20 transition-all"
             >
               <i class="fa-solid fa-wand-magic-sparkles"></i>
               <span>สร้าง Token ใหม่</span>
@@ -1035,7 +1012,7 @@
         if (!isExpired) {
           badge.classList.remove("hidden");
           badge.classList.add("inline-flex");
-          label.textContent = `${found.userName} (${found.role || "User"})`;
+          label.textContent = found.userName;
           return;
         }
       }
@@ -1051,23 +1028,23 @@
     }
 
     // ==================== VIEW & SEARCH CONTROLS ====================
-    window.setViewMode = function (mode) {
-      state.viewMode = mode === "grid" ? "grid" : "list";
+    window.toggleViewMode = function () {
+      state.viewMode = state.viewMode === "list" ? "grid" : "list";
       localStorage.setItem("she_ops_view", state.viewMode);
-      updateViewToggleButtons();
+      updateViewToggleButton();
       renderCards();
     };
 
-    function updateViewToggleButtons() {
-      const btnList = document.getElementById("btnViewList");
-      const btnGrid = document.getElementById("btnViewGrid");
+    function updateViewToggleButton() {
+      const btn = document.getElementById("viewToggleBtn");
+      if (!btn) return;
 
       if (state.viewMode === "list") {
-        btnList.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all";
-        btnGrid.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
+        // Currently in List mode -> button invites switching to Grid
+        btn.innerHTML = `<i class="fa-solid fa-table-cells-large text-slate-500"></i><span>แบบกริด</span>`;
       } else {
-        btnGrid.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all";
-        btnList.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
+        // Currently in Grid mode -> button invites switching to List
+        btn.innerHTML = `<i class="fa-solid fa-list-ul text-slate-500"></i><span>แบบรายการ</span>`;
       }
     }
 
@@ -1109,13 +1086,13 @@
           onclick="selectCategory('ALL')"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
             isAllActive
-              ? "bg-slate-900 text-white shadow-md"
-              : "bg-slate-100 hover:bg-slate-200/80 text-slate-700"
+              ? "bg-blue-600 text-white shadow-md shadow-blue-600/25"
+              : "bg-slate-100/90 hover:bg-slate-200/80 text-slate-600"
           }"
         >
           <span>ทั้งหมด</span>
-          <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${
-            isAllActive ? "bg-blue-500 text-white" : "bg-white text-slate-700"
+          <span class="px-2 py-0.5 rounded-full text-xs font-bold ${
+            isAllActive ? "bg-white text-blue-600" : "bg-white text-slate-700 shadow-2xs"
           }">${totalVisibleCount}</span>
         </button>
       `;
@@ -1132,14 +1109,14 @@
             onclick="selectCategory('${escapeHtml(cat.id)}')"
             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
               active
-                ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
-                : "bg-slate-100 hover:bg-slate-200/80 text-slate-700"
+                ? "bg-blue-600 text-white shadow-md shadow-blue-600/25"
+                : "bg-slate-100/90 hover:bg-slate-200/80 text-slate-600"
             }"
           >
             <span>${escapeHtml(cat.name)}</span>
-            <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${
-              active ? "bg-white/20 text-white" : "bg-white text-slate-700"
-            }">${count}${hiddenCount > 0 ? ` <span class="opacity-75 text-[11px]">(+${hiddenCount} ซ่อน)</span>` : ""}</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${
+              active ? "bg-white text-blue-600" : "bg-white text-slate-700 shadow-2xs"
+            }">${count}${hiddenCount > 0 ? ` <span class="opacity-75 text-[11px]">(+${hiddenCount})</span>` : ""}</span>
           </button>
         `;
       });
@@ -1437,21 +1414,25 @@
     function updateAdminUI() {
       const toggleBtn = document.getElementById("adminToggleBtn");
       const toolbar = document.getElementById("adminToolbar");
+      const headerAddBtn = document.getElementById("headerAddCardBtn");
 
       if (state.isAdmin) {
         toggleBtn.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm";
         toggleBtn.innerHTML = `<i class="fa-solid fa-unlock"></i><span>Admin Active</span>`;
         toolbar.classList.remove("hidden");
+        headerAddBtn.classList.remove("hidden");
+        headerAddBtn.classList.add("inline-flex");
       } else {
         toggleBtn.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700";
         toggleBtn.innerHTML = `<i class="fa-solid fa-lock text-amber-400"></i><span>Admin Mode</span>`;
         toolbar.classList.add("hidden");
+        headerAddBtn.classList.add("hidden");
+        headerAddBtn.classList.remove("inline-flex");
       }
     }
 
     window.handleAdminAuthClick = async function () {
       if (state.isAdmin) {
-        // Scroll to toolbar if already logged in
         document.getElementById("adminToolbar").scrollIntoView({ behavior: "smooth" });
         return;
       }
@@ -2118,20 +2099,11 @@
       document.getElementById("tokenModal").classList.add("hidden");
     };
 
-    function createSecureTokenString(format) {
-      const array = new Uint8Array(16);
+    function createSecureTokenString() {
+      const array = new Uint8Array(8);
       crypto.getRandomValues(array);
       const hex = Array.from(array, (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
-
-      if (format === "UUID") {
-        if (crypto.randomUUID) return crypto.randomUUID().toUpperCase();
-        return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-A${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
-      }
-      if (format === "HEX") {
-        return hex;
-      }
-      // Default: SH-XXXX-XXXX-XXXX
-      return `SH-${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
+      return `SH-${hex.slice(0, 4)}-${hex.slice(4, 8)}`;
     }
 
     window.generateUserToken = async function (e) {
@@ -2139,13 +2111,11 @@
       if (!state.isAdmin) return;
 
       const userName = document.getElementById("tokenUserNameInput").value.trim();
-      const role = document.getElementById("tokenRoleInput").value;
       const expiryDays = parseInt(document.getElementById("tokenExpiryInput").value, 10);
-      const format = document.getElementById("tokenFormatInput").value;
 
       if (!userName) return;
 
-      const tokenValue = createSecureTokenString(format);
+      const tokenValue = createSecureTokenString();
       const now = Date.now();
       const expiresAt = expiryDays > 0 ? now + expiryDays * 24 * 60 * 60 * 1000 : null;
       const tokenId = "tok_" + now + "_" + Math.random().toString(36).substring(2, 6);
@@ -2154,7 +2124,6 @@
         id: tokenId,
         token: tokenValue,
         userName,
-        role,
         createdAt: now,
         expiresAt,
         active: true
@@ -2164,7 +2133,7 @@
       await touchLastUpdated();
 
       // Show highlight box
-      document.getElementById("latestTokenOwner").textContent = `${userName} (${role})`;
+      document.getElementById("latestTokenOwner").textContent = userName;
       document.getElementById("latestTokenValue").textContent = tokenValue;
       document.getElementById("latestGeneratedTokenBox").classList.remove("hidden");
       document.getElementById("tokenUserNameInput").value = "";
@@ -2187,7 +2156,6 @@
       listEl.innerHTML = state.tokens
         .map((t) => {
           const isExpired = t.expiresAt && Date.now() > t.expiresAt;
-          const isActive = t.active !== false && !isExpired;
           const expiryText = t.expiresAt
             ? `หมดอายุ: ${new Date(t.expiresAt).toLocaleDateString("th-TH")}`
             : "ไม่มีวันหมดอายุ";
@@ -2204,7 +2172,6 @@
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
                   <span class="text-sm font-semibold text-white">${escapeHtml(t.userName)}</span>
-                  <span class="px-2 py-0.5 rounded-md bg-slate-700 text-slate-300 text-[11px]">${escapeHtml(t.role || "User")}</span>
                   ${statusBadge}
                 </div>
                 <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400">
@@ -2305,7 +2272,7 @@
 
     // ==================== INITIALIZE UI ON LOAD ====================
     initQuickIconGrid();
-    updateViewToggleButtons();
+    updateViewToggleButton();
     updateAdminUI();
   </script>
 </body>
