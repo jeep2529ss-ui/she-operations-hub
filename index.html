@@ -53,6 +53,22 @@
       background: #475569;
     }
 
+    /* Light Scrollbar inside White Modal */
+    .modal-light-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-light-scroll::-webkit-scrollbar-track {
+      background: #f8fafc;
+      border-radius: 9999px;
+    }
+    .modal-light-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .modal-light-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
     /* Hide scrollbar for category tabs on mobile */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -296,47 +312,75 @@
     </div>
   </footer>
 
-  <!-- ==================== MODAL 1: ADD / EDIT CARD ==================== -->
+  <!-- ==================== MODAL 1: ADD / EDIT CARD (CLEAN WHITE UI) ==================== -->
   <div id="cardModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden my-8">
-      <div class="px-6 py-4 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between">
-        <h3 id="cardModalTitle" class="text-lg font-semibold text-white flex items-center gap-2">
-          <i class="fa-solid fa-plus-circle text-blue-400"></i>
-          <span>เพิ่มลิงก์ระบบงานใหม่</span>
-        </h3>
-        <button onclick="closeCardModal()" class="text-slate-400 hover:text-white text-lg">
+    <div class="bg-white text-slate-900 rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden my-6 border border-slate-200">
+      <!-- Centered Modal Header -->
+      <div class="relative px-6 pt-6 pb-2 text-center">
+        <h3 id="cardModalTitle" class="text-xl sm:text-2xl font-bold text-slate-900">เพิ่มลิงก์ใหม่</h3>
+        <button
+          type="button"
+          onclick="closeCardModal()"
+          class="absolute right-5 top-5 w-8 h-8 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors"
+          title="ปิดหน้าต่าง"
+        >
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <form id="cardForm" onsubmit="saveCardForm(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+      <form id="cardForm" onsubmit="saveCardForm(event)" class="px-6 pb-6 pt-3 space-y-4 max-h-[82vh] overflow-y-auto modal-light-scroll">
         <input type="hidden" id="cardIdInput" />
+        <input type="hidden" id="cardHiddenInput" value="false" />
+        <input type="hidden" id="cardColorInput" value="blue" />
+        <input type="hidden" id="cardIconInput" value="fa-solid fa-link" />
 
+        <!-- 1. ชื่อระบบ (Title) -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">ชื่อระบบ (Title)</label>
+          <input
+            type="text"
+            id="cardTitleInput"
+            required
+            placeholder="ระบุชื่อระบบงาน..."
+            class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition-all"
+          />
+        </div>
+
+        <!-- 2. URL ลิงก์ -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">URL ลิงก์</label>
+          <input
+            type="text"
+            id="cardUrlInput"
+            required
+            placeholder="https://..."
+            class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition-all"
+          />
+        </div>
+
+        <!-- 3. หมวดหมู่ & กลุ่มงาน -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Title -->
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">ชื่อระบบงาน <span class="text-rose-400">*</span></label>
-            <input
-              type="text"
-              id="cardTitleInput"
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">หมวดหมู่</label>
+            <select
+              id="cardCategoryInput"
               required
-              placeholder="เช่น GSPN Service Portal"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
-            />
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition-all"
+            ></select>
           </div>
 
-          <!-- Work Group -->
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">กลุ่มงาน (Work Group) <span class="text-rose-400">*</span></label>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">กลุ่มงาน</label>
             <input
               type="text"
               id="cardWorkGroupInput"
               list="workGroupSuggestions"
               required
-              placeholder="เช่น CE, MX, Inventory, CSO"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
+              placeholder="เช่น CE, MX, Inventory"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition-all"
             />
             <datalist id="workGroupSuggestions">
+              <option value="Management"></option>
               <option value="Service Operations"></option>
               <option value="CE Service"></option>
               <option value="MX Service"></option>
@@ -348,114 +392,95 @@
           </div>
         </div>
 
-        <!-- URL -->
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">ลิงก์ปลายทาง (URL) <span class="text-rose-400">*</span></label>
-          <input
-            type="text"
-            id="cardUrlInput"
-            required
-            placeholder="https://..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
-          />
+        <!-- 4. สีการ์ด (Circular Swatches) & โทนสี (Shade) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">สีการ์ด</label>
+            <div id="colorSwatchGroup" class="flex items-center gap-2.5 pt-0.5">
+              <button
+                type="button"
+                data-color="blue"
+                onclick="selectCardColor('blue')"
+                class="w-9 h-9 rounded-full bg-blue-600 transition-all focus:outline-none"
+                title="Blue (น้ำเงิน)"
+              ></button>
+              <button
+                type="button"
+                data-color="amber"
+                onclick="selectCardColor('amber')"
+                class="w-9 h-9 rounded-full bg-amber-500 transition-all focus:outline-none"
+                title="Amber (เหลืองอำพัน)"
+              ></button>
+              <button
+                type="button"
+                data-color="emerald"
+                onclick="selectCardColor('emerald')"
+                class="w-9 h-9 rounded-full bg-emerald-500 transition-all focus:outline-none"
+                title="Emerald (เขียวมรกต)"
+              ></button>
+              <button
+                type="button"
+                data-color="rose"
+                onclick="selectCardColor('rose')"
+                class="w-9 h-9 rounded-full bg-rose-500 transition-all focus:outline-none"
+                title="Rose (แดงกุหลาบ)"
+              ></button>
+              <button
+                type="button"
+                data-color="purple"
+                onclick="selectCardColor('purple')"
+                class="w-9 h-9 rounded-full bg-purple-500 transition-all focus:outline-none"
+                title="Purple (ม่วง)"
+              ></button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">โทนสี (Shade)</label>
+            <select
+              id="cardToneInput"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition-all"
+            >
+              <option value="light">สว่าง (Light)</option>
+              <option value="medium">สีเข้มสด (Medium)</option>
+              <option value="dark">ดาร์กโทน (Dark)</option>
+            </select>
+          </div>
         </div>
 
-        <!-- Description -->
+        <!-- 5. ไอคอน (All 24 Icons Preserved in Clean White Grid) -->
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">คำอธิบายระบบงาน</label>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">ไอคอน</label>
+          <div id="quickIconGrid" class="grid grid-cols-6 gap-2 max-h-48 overflow-y-auto p-1 modal-light-scroll">
+            <!-- Populated by JS with all 24 icons -->
+          </div>
+        </div>
+
+        <!-- 6. คำอธิบาย -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">คำอธิบาย</label>
           <textarea
             id="cardDescInput"
-            rows="2"
+            rows="3"
             placeholder="รายละเอียดสั้นๆ เกี่ยวกับการใช้งานระบบนี้..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
+            class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition-all"
           ></textarea>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <!-- Category -->
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">หมวดหมู่ <span class="text-rose-400">*</span></label>
-            <select
-              id="cardCategoryInput"
-              required
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
-            ></select>
-          </div>
-
-          <!-- Color -->
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">สีการ์ด (Color)</label>
-            <select
-              id="cardColorInput"
-              onchange="updateCardPreview()"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
-            >
-              <option value="blue">Blue (น้ำเงิน)</option>
-              <option value="amber">Amber (เหลืองอำพัน)</option>
-              <option value="emerald">Emerald (เขียวมรกต)</option>
-              <option value="rose">Rose (แดงกุหลาบ)</option>
-              <option value="purple">Purple (ม่วง)</option>
-            </select>
-          </div>
-
-          <!-- Tone -->
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">โทนสี (Tone)</label>
-            <select
-              id="cardToneInput"
-              onchange="updateCardPreview()"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
-            >
-              <option value="light">Light (สว่าง)</option>
-              <option value="medium">Medium (สีเข้มสด)</option>
-              <option value="dark">Dark (ดาร์กโทน)</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Icon Picker -->
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">ไอคอนระบบงาน (FontAwesome 6)</label>
-          <div class="flex items-center gap-2 mb-2">
-            <div id="iconPreviewBox" class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shrink-0">
-              <i id="iconPreviewEl" class="fa-solid fa-link"></i>
-            </div>
-            <input
-              type="text"
-              id="cardIconInput"
-              oninput="syncIconPreview(this.value)"
-              value="fa-solid fa-link"
-              placeholder="เช่น fa-solid fa-screwdriver-wrench"
-              class="w-full px-3.5 py-2 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 outline-none text-sm font-mono"
-            />
-          </div>
-          <!-- Quick Icon Palette -->
-          <div id="quickIconGrid" class="grid grid-cols-8 sm:grid-cols-12 gap-1.5 p-2.5 bg-slate-800/80 rounded-xl border border-slate-700">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-        <!-- Visibility Checkbox -->
-        <div class="flex items-center justify-between pt-1">
-          <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-300">
-            <input type="checkbox" id="cardHiddenInput" class="w-4 h-4 rounded bg-white text-blue-600 border-slate-300 focus:ring-blue-500" />
-            <span>ซ่อนการ์ดนี้ชั่วคราว (เฉพาะ Admin เท่านั้นที่มองเห็น)</span>
-          </label>
-        </div>
-
-        <div class="pt-4 border-t border-slate-800 flex items-center justify-end gap-2.5">
+        <!-- Footer Buttons -->
+        <div class="pt-3 flex items-center justify-end gap-3">
           <button
             type="button"
             onclick="closeCardModal()"
-            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition-all"
+            class="px-5 py-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 text-sm font-semibold transition-all"
           >
             ยกเลิก
           </button>
           <button
             type="submit"
-            class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/20 transition-all"
+            class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-md shadow-blue-600/25 transition-all"
           >
-            <i class="fa-solid fa-floppy-disk mr-1.5"></i>บันทึกข้อมูล
+            บันทึกข้อมูล
           </button>
         </div>
       </form>
@@ -659,7 +684,7 @@
       viewMode: localStorage.getItem("she_ops_view") || "list" // Default: list
     };
 
-    // Quick Icons List
+    // All 24 Quick Icons Preserved
     const QUICK_ICONS = [
       "fa-solid fa-link",
       "fa-solid fa-screwdriver-wrench",
@@ -1040,10 +1065,8 @@
       if (!btn) return;
 
       if (state.viewMode === "list") {
-        // Currently in List mode -> button invites switching to Grid
         btn.innerHTML = `<i class="fa-solid fa-table-cells-large text-slate-500"></i><span>แบบกริด</span>`;
       } else {
-        // Currently in Grid mode -> button invites switching to List
         btn.innerHTML = `<i class="fa-solid fa-list-ul text-slate-500"></i><span>แบบรายการ</span>`;
       }
     }
@@ -1075,7 +1098,6 @@
     // ==================== RENDER CATEGORY TABS ====================
     function renderCategoryTabs() {
       const container = document.getElementById("categoryTabsContainer");
-      // Regular users only count visible cards; hidden cards are excluded from counts
       const visibleCards = state.cards.filter((c) => !c.hidden);
 
       const totalVisibleCount = visibleCards.length;
@@ -1129,17 +1151,14 @@
       const container = document.getElementById("cardsContainer");
       const emptyState = document.getElementById("emptyState");
 
-      // 1. Filter visibility (Admin sees hidden cards faded; regular users never see hidden cards)
       let filtered = state.isAdmin
         ? [...state.cards]
         : state.cards.filter((c) => !c.hidden);
 
-      // 2. Filter by selected category
       if (state.activeCategory !== "ALL") {
         filtered = filtered.filter((c) => c.categoryId === state.activeCategory);
       }
 
-      // 3. Filter by search query (Name, Description, Work Group)
       if (state.searchQuery) {
         const q = state.searchQuery;
         filtered = filtered.filter((c) => {
@@ -1158,11 +1177,9 @@
 
       emptyState.classList.add("hidden");
 
-      // Map category index for sorting according to category tab order
       const catIndexMap = new Map();
       state.categories.forEach((cat, idx) => catIndexMap.set(cat.id, idx));
 
-      // Sort helper
       const sortCards = (arr) =>
         arr.sort((a, b) => {
           const catA = catIndexMap.has(a.categoryId) ? catIndexMap.get(a.categoryId) : 9999;
@@ -1173,7 +1190,6 @@
 
       filtered = sortCards(filtered);
 
-      // If "ALL" tab is selected, automatically group cards following the exact order of category tabs
       if (state.activeCategory === "ALL") {
         let groupedHtml = "";
 
@@ -1201,7 +1217,6 @@
           `;
         });
 
-        // Fallback for any uncategorized cards if category was missing
         const uncategorized = filtered.filter((c) => !catIndexMap.has(c.categoryId));
         if (uncategorized.length > 0) {
           groupedHtml += `
@@ -1243,7 +1258,6 @@
       const safeUrl = sanitizeUrl(card.url);
       const safeIcon = escapeHtml(card.icon || "fa-solid fa-link");
 
-      // Reorder arrows: Up/Down in List view, Left/Right in Grid view
       const prevIcon = state.viewMode === "grid" ? "fa-arrow-left" : "fa-arrow-up";
       const nextIcon = state.viewMode === "grid" ? "fa-arrow-right" : "fa-arrow-down";
       const prevTitle = state.viewMode === "grid" ? "เลื่อนไปทางซ้าย" : "เลื่อนขึ้น";
@@ -1305,13 +1319,11 @@
           </span>`
         : "";
 
-      // LIST VIEW LAYOUT
       if (state.viewMode === "list") {
         return `
           <article class="group relative rounded-2xl border transition-all duration-200 overflow-hidden ${theme.card} ${hiddenClasses}">
             <div class="absolute left-0 top-0 bottom-0 w-1.5 ${theme.accentBar}"></div>
             <div class="pl-5 pr-4 py-3.5 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
-              <!-- Left: Icon + Info -->
               <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
                 <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-lg sm:text-xl shrink-0 ${theme.iconBox}">
                   <i class="${safeIcon}"></i>
@@ -1333,7 +1345,6 @@
                 </div>
               </div>
 
-              <!-- Right: Admin Controls + Open Link Button -->
               <div class="flex flex-wrap items-center justify-end gap-2.5 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-current/10">
                 ${adminControlsHtml}
                 <a
@@ -1351,13 +1362,11 @@
         `;
       }
 
-      // GRID VIEW LAYOUT
       return `
         <article class="group relative rounded-2xl border transition-all duration-200 flex flex-col justify-between overflow-hidden ${theme.card} ${hiddenClasses}">
           <div class="h-1.5 w-full ${theme.accentBar}"></div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <!-- Top Row: Icon & Badges -->
               <div class="flex items-start justify-between gap-3 mb-3.5">
                 <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 ${theme.iconBox}">
                   <i class="${safeIcon}"></i>
@@ -1372,19 +1381,16 @@
                 </div>
               </div>
 
-              <!-- Title & Category -->
               <div class="mb-1.5">
                 <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium mb-1.5 ${theme.catBadge}">${escapeHtml(categoryName)}</span>
                 <h3 class="text-lg font-bold leading-snug">${escapeHtml(card.title)}</h3>
               </div>
 
-              <!-- Description -->
               <p class="text-xs sm:text-sm leading-relaxed line-clamp-3 ${theme.desc}">
                 ${escapeHtml(card.description || "คลิกปุ่มเปิดลิงก์เพื่อเข้าใช้งานระบบ")}
               </p>
             </div>
 
-            <!-- Footer Action & Admin Controls -->
             <div class="pt-3 border-t border-current/10 flex flex-col gap-2.5">
               ${state.isAdmin ? `<div class="flex justify-end">${adminControlsHtml}</div>` : ""}
               <a
@@ -1546,44 +1552,48 @@
       }
     };
 
-    // ==================== CARD CRUD & REORDER ====================
-    function initQuickIconGrid() {
+    // ==================== CARD CRUD, COLOR SWATCHES & 24 ICON GRID ====================
+    function renderQuickIconGrid(selectedIcon = "fa-solid fa-link") {
       const grid = document.getElementById("quickIconGrid");
-      grid.innerHTML = QUICK_ICONS.map(
-        (ic) => `
+      if (!grid) return;
+
+      grid.innerHTML = QUICK_ICONS.map((ic) => {
+        const isSelected = ic === selectedIcon;
+        const btnStyle = isSelected
+          ? "border-blue-600 bg-blue-50/80 text-blue-600 ring-2 ring-blue-500/20 shadow-2xs"
+          : "border-slate-200 bg-white text-slate-700 hover:border-blue-400 hover:text-blue-600";
+
+        return `
           <button
             type="button"
             onclick="selectQuickIcon('${ic}')"
-            class="p-2 rounded-lg bg-slate-700/70 hover:bg-blue-600 text-slate-200 hover:text-white flex items-center justify-center text-sm transition-colors"
+            class="h-11 rounded-xl border flex items-center justify-center text-base transition-all ${btnStyle}"
             title="${ic}"
           >
             <i class="${ic}"></i>
           </button>
-        `
-      ).join("");
+        `;
+      }).join("");
     }
 
     window.selectQuickIcon = function (iconClass) {
       document.getElementById("cardIconInput").value = iconClass;
-      syncIconPreview(iconClass);
+      renderQuickIconGrid(iconClass);
     };
 
-    window.syncIconPreview = function (val) {
-      const el = document.getElementById("iconPreviewEl");
-      el.className = val.trim() || "fa-solid fa-link";
-    };
+    window.selectCardColor = function (color) {
+      const validColor = ["blue", "amber", "emerald", "rose", "purple"].includes(color) ? color : "blue";
+      document.getElementById("cardColorInput").value = validColor;
 
-    window.updateCardPreview = function () {
-      const color = document.getElementById("cardColorInput").value;
-      const box = document.getElementById("iconPreviewBox");
-      const colorMap = {
-        blue: "bg-blue-600 text-white",
-        amber: "bg-amber-500 text-slate-950",
-        emerald: "bg-emerald-600 text-white",
-        rose: "bg-rose-600 text-white",
-        purple: "bg-purple-600 text-white"
-      };
-      box.className = `w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 ${colorMap[color] || colorMap.blue}`;
+      const buttons = document.querySelectorAll("#colorSwatchGroup button[data-color]");
+      buttons.forEach((btn) => {
+        const btnColor = btn.getAttribute("data-color");
+        if (btnColor === validColor) {
+          btn.classList.add("ring-2", "ring-offset-2", "ring-slate-900", "scale-105");
+        } else {
+          btn.classList.remove("ring-2", "ring-offset-2", "ring-slate-900", "scale-105");
+        }
+      });
     };
 
     window.openCardModal = function (cardId = null) {
@@ -1614,32 +1624,35 @@
         const card = state.cards.find((c) => c.id === cardId);
         if (!card) return;
 
-        titleEl.innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-400"></i><span>แก้ไขลิงก์ระบบงาน</span>`;
+        titleEl.textContent = "แก้ไขลิงก์ระบบ";
         document.getElementById("cardIdInput").value = card.id;
         document.getElementById("cardTitleInput").value = card.title || "";
-        document.getElementById("cardWorkGroupInput").value = card.workGroup || "";
         document.getElementById("cardUrlInput").value = card.url || "";
-        document.getElementById("cardDescInput").value = card.description || "";
         document.getElementById("cardCategoryInput").value = card.categoryId || state.categories[0].id;
-        document.getElementById("cardColorInput").value = card.color || "blue";
+        document.getElementById("cardWorkGroupInput").value = card.workGroup || "";
         document.getElementById("cardToneInput").value = card.tone || "light";
-        document.getElementById("cardIconInput").value = card.icon || "fa-solid fa-link";
-        document.getElementById("cardHiddenInput").checked = Boolean(card.hidden);
+        document.getElementById("cardDescInput").value = card.description || "";
+        document.getElementById("cardHiddenInput").value = card.hidden ? "true" : "false";
+
+        const currentIcon = card.icon || "fa-solid fa-link";
+        document.getElementById("cardIconInput").value = currentIcon;
+        renderQuickIconGrid(currentIcon);
+        selectCardColor(card.color || "blue");
       } else {
-        titleEl.innerHTML = `<i class="fa-solid fa-plus-circle text-blue-400"></i><span>เพิ่มลิงก์ระบบงานใหม่</span>`;
+        titleEl.textContent = "เพิ่มลิงก์ใหม่";
         document.getElementById("cardForm").reset();
         document.getElementById("cardIdInput").value = "";
+        document.getElementById("cardHiddenInput").value = "false";
+
         if (state.activeCategory !== "ALL") {
           catSelect.value = state.activeCategory;
         }
-        document.getElementById("cardColorInput").value = "blue";
         document.getElementById("cardToneInput").value = "light";
         document.getElementById("cardIconInput").value = "fa-solid fa-link";
-        document.getElementById("cardHiddenInput").checked = false;
+        renderQuickIconGrid("fa-solid fa-link");
+        selectCardColor("blue");
       }
 
-      syncIconPreview(document.getElementById("cardIconInput").value);
-      updateCardPreview();
       modal.classList.remove("hidden");
     };
 
@@ -1653,14 +1666,14 @@
 
       const existingId = document.getElementById("cardIdInput").value;
       const title = document.getElementById("cardTitleInput").value.trim();
-      const workGroup = document.getElementById("cardWorkGroupInput").value.trim();
       const url = sanitizeUrl(document.getElementById("cardUrlInput").value);
-      const description = document.getElementById("cardDescInput").value.trim();
       const categoryId = document.getElementById("cardCategoryInput").value;
-      const color = document.getElementById("cardColorInput").value;
-      const tone = document.getElementById("cardToneInput").value;
+      const workGroup = document.getElementById("cardWorkGroupInput").value.trim();
+      const color = document.getElementById("cardColorInput").value || "blue";
+      const tone = document.getElementById("cardToneInput").value || "light";
       const icon = document.getElementById("cardIconInput").value.trim() || "fa-solid fa-link";
-      const hidden = document.getElementById("cardHiddenInput").checked;
+      const description = document.getElementById("cardDescInput").value.trim();
+      const hidden = document.getElementById("cardHiddenInput").value === "true";
 
       let cardId = existingId;
       let order = 0;
@@ -1693,7 +1706,7 @@
       closeCardModal();
       Toast.fire({
         icon: "success",
-        title: existingId ? "อัปเดตการ์ดเรียบร้อยแล้ว" : "เพิ่มลิงก์ระบบงานเรียบร้อยแล้ว"
+        title: existingId ? "อัปเดตการ์ดเรียบร้อยแล้ว" : "เพิ่มลิงก์ใหม่เรียบร้อยแล้ว"
       });
     };
 
@@ -1716,7 +1729,6 @@
       const target = state.cards.find((c) => c.id === cardId);
       if (!target) return;
 
-      // Get all cards in the same category sorted by order
       const groupCards = state.cards
         .filter((c) => c.categoryId === target.categoryId)
         .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
@@ -1725,10 +1737,8 @@
       const swapIdx = idx + direction;
       if (idx < 0 || swapIdx < 0 || swapIdx >= groupCards.length) return;
 
-      // Swap positions
       [groupCards[idx], groupCards[swapIdx]] = [groupCards[swapIdx], groupCards[idx]];
 
-      // Normalize order indices in Firebase
       const updates = {};
       groupCards.forEach((c, i) => {
         updates[`cards/${c.id}/order`] = i;
@@ -1911,7 +1921,6 @@
       const cat = state.categories.find((c) => c.id === catId);
       if (!cat) return;
 
-      // Prevent deletion if cards still exist in this category
       const cardsInCat = state.cards.filter((c) => c.categoryId === catId);
       if (cardsInCat.length > 0) {
         await Swal.fire({
@@ -2000,7 +2009,6 @@
 
           if (!confirmRes.isConfirmed) return;
 
-          // Normalize categories object
           const catsObj = {};
           const catList = Array.isArray(parsed.categories)
             ? parsed.categories
@@ -2010,7 +2018,6 @@
             catsObj[cid] = { id: cid, name: c.name || "หมวดหมู่", order: c.order ?? idx };
           });
 
-          // Normalize cards object
           const cardsObj = {};
           const cardList = Array.isArray(parsed.cards)
             ? parsed.cards
@@ -2032,7 +2039,6 @@
             };
           });
 
-          // Normalize tokens object
           const tokensObj = {};
           const tokenList = Array.isArray(parsed.tokens)
             ? parsed.tokens
@@ -2132,7 +2138,6 @@
       await set(ref(db, `tokens/${tokenId}`), tokenObj);
       await touchLastUpdated();
 
-      // Show highlight box
       document.getElementById("latestTokenOwner").textContent = userName;
       document.getElementById("latestTokenValue").textContent = tokenValue;
       document.getElementById("latestGeneratedTokenBox").classList.remove("hidden");
@@ -2271,7 +2276,8 @@
     };
 
     // ==================== INITIALIZE UI ON LOAD ====================
-    initQuickIconGrid();
+    renderQuickIconGrid("fa-solid fa-link");
+    selectCardColor("blue");
     updateViewToggleButton();
     updateAdminUI();
   </script>
