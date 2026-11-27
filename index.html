@@ -110,9 +110,18 @@
           <span>อัปเดตล่าสุด:</span>
           <span id="lastUpdatedText" class="text-slate-200 font-medium">-</span>
         </div>
+        <!-- Active Verified User Token Badge -->
         <div id="activeUserTokenBadge" class="hidden items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs shrink-0">
           <i class="fa-solid fa-circle-check"></i>
           <span id="activeUserTokenLabel">Verified User</span>
+          <button
+            type="button"
+            onclick="logoutUserToken()"
+            class="ml-1 text-emerald-300/75 hover:text-rose-300 transition-colors"
+            title="ออกจาก Token นี้ / เปลี่ยนผู้ใช้งาน"
+          >
+            <i class="fa-solid fa-right-from-bracket text-[11px]"></i>
+          </button>
         </div>
       </div>
 
@@ -130,8 +139,79 @@
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <!-- ==================== INITIAL LOADING SCREEN ==================== -->
+  <section id="initialLoadingScreen" class="flex-1 flex flex-col items-center justify-center px-4 py-20 text-center">
+    <div class="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/30 text-blue-400 flex items-center justify-center text-xl mb-4 animate-pulse">
+      <i class="fa-solid fa-circle-notch fa-spin"></i>
+    </div>
+    <p class="text-sm text-slate-300 font-medium">กำลังตรวจสอบสิทธิ์การเข้าใช้งาน...</p>
+  </section>
+
+  <!-- ==================== TOKEN GATE SCREEN (LOCKED WHEN NO VALID TOKEN) ==================== -->
+  <section id="tokenGateScreen" class="hidden flex-1 flex items-center justify-center px-4 py-12">
+    <div class="max-w-md w-full bg-white/95 backdrop-blur-xl text-slate-900 rounded-3xl shadow-2xl border border-white/50 p-7 sm:p-8 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center text-2xl mx-auto mb-4 shadow-sm">
+        <i class="fa-solid fa-key"></i>
+      </div>
+
+      <span class="inline-flex items-center px-3 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-600 text-xs font-medium mb-2">
+        Beyond Service Generation
+      </span>
+
+      <h1 class="text-2xl font-bold tracking-tight">
+        <span class="text-slate-900">Smart Home</span>
+        <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Operations Hub</span>
+      </h1>
+
+      <p class="text-sm text-slate-500 mt-1.5">
+        กรุณากรอกรหัส <strong class="text-slate-700">Access Token</strong> เพื่อเข้าใช้งานระบบ<br />
+        <span class="text-xs text-slate-400">(ยืนยันเพียงครั้งแรกครั้งเดียว ระบบจะจดจำสิทธิ์ให้อัตโนมัติ)</span>
+      </p>
+
+      <!-- Alert Message if previous token became invalid/expired -->
+      <div id="tokenGateAlert" class="hidden mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium text-left flex items-start gap-2">
+        <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0"></i>
+        <span id="tokenGateAlertText"></span>
+      </div>
+
+      <form onsubmit="submitTokenGate(event)" class="mt-5 space-y-3.5 text-left">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">รหัส Access Token</label>
+          <input
+            type="text"
+            id="tokenGateInput"
+            required
+            autocomplete="off"
+            placeholder="เช่น SH-XXXX-XXXX"
+            class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-center font-mono text-base font-semibold tracking-wider uppercase transition-all"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>ยืนยัน Token เข้าใช้งาน</span>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+        <span>ยังไม่มี Token ติดต่อผู้ดูแลระบบ</span>
+        <button
+          type="button"
+          onclick="handleAdminAuthClick()"
+          class="text-blue-600 hover:text-blue-700 font-semibold inline-flex items-center gap-1"
+        >
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Admin Login</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN PORTAL CONTENT (VISIBLE ONLY WHEN AUTHORIZED) ==================== -->
+  <main id="mainPortalContent" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
     <!-- White Glass Panel Header -->
     <section class="bg-white/95 backdrop-blur-xl text-slate-900 rounded-3xl shadow-2xl border border-white/50 p-6 sm:p-8 transition-all">
@@ -358,7 +438,7 @@
           />
         </div>
 
-        <!-- 3. หมวดหมู่ & กลุ่มงาน -->
+        <!-- 3. หมวดหมู่ & กลุ่มงาน (Plain text input, NO dropdown) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">หมวดหมู่</label>
@@ -374,21 +454,11 @@
             <input
               type="text"
               id="cardWorkGroupInput"
-              list="workGroupSuggestions"
               required
+              autocomplete="off"
               placeholder="เช่น CE, MX, Inventory"
               class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition-all"
             />
-            <datalist id="workGroupSuggestions">
-              <option value="Management"></option>
-              <option value="Service Operations"></option>
-              <option value="CE Service"></option>
-              <option value="MX Service"></option>
-              <option value="Inventory & Parts"></option>
-              <option value="CSO & Front Desk"></option>
-              <option value="KPI & Reporting"></option>
-              <option value="SOP & Training"></option>
-            </datalist>
           </div>
         </div>
 
@@ -670,9 +740,25 @@
 
     // Master Key (Hidden in code only - never shown in UI)
     const MASTER_KEYS = ["๋JEEP2026", "JEEP2026"];
+    const USER_TOKEN_STORAGE_KEY = "she_ops_user_token";
+
+    // Capture ?token=... from URL on first visit and persist it to localStorage
+    (function captureUrlTokenOnBoot() {
+      const params = new URLSearchParams(window.location.search);
+      const urlToken = params.get("token");
+      if (urlToken && urlToken.trim()) {
+        localStorage.setItem(USER_TOKEN_STORAGE_KEY, urlToken.trim().toUpperCase());
+        // Clean query param from URL so it looks neat after saving
+        params.delete("token");
+        const cleanSearch = params.toString();
+        const newUrl = window.location.pathname + (cleanSearch ? `?${cleanSearch}` : "") + window.location.hash;
+        window.history.replaceState({}, document.title, newUrl);
+      }
+    })();
 
     // Application State
     let state = {
+      isFirebaseLoaded: false,
       isAdmin: sessionStorage.getItem("she_ops_admin") === "true",
       adminPin: "1234",
       lastUpdated: null,
@@ -981,6 +1067,8 @@
         return;
       }
 
+      state.isFirebaseLoaded = true;
+
       // Settings & PIN
       const settings = data.settings || {};
       state.adminPin = settings.adminPin ? String(settings.adminPin) : "1234";
@@ -1007,43 +1095,165 @@
       const rawTokens = data.tokens ? Object.values(data.tokens) : [];
       state.tokens = rawTokens.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-      // Validate URL query ?token=... if present
-      verifyUrlQueryToken();
-
-      // Re-render UI
-      updateAdminUI();
-      renderCategoryTabs();
-      renderCards();
-      renderCategoryManageList();
-      renderIssuedTokensList();
+      // Enforce Access Gate & Refresh UI
+      evaluateAccessAndRender();
     });
 
-    // Check URL ?token=... parameter
-    function verifyUrlQueryToken() {
-      const params = new URLSearchParams(window.location.search);
-      const urlToken = params.get("token");
-      const badge = document.getElementById("activeUserTokenBadge");
-      const label = document.getElementById("activeUserTokenLabel");
+    // ==================== ACCESS CONTROL GATE (PERSISTENT TOKEN CHECK) ====================
+    function getSavedTokenValidation() {
+      const savedCode = (localStorage.getItem(USER_TOKEN_STORAGE_KEY) || "").trim().toUpperCase();
+      if (!savedCode) {
+        return { valid: false, reason: "" };
+      }
 
-      if (!urlToken) {
-        badge.classList.add("hidden");
-        badge.classList.remove("inline-flex");
+      const found = state.tokens.find((t) => (t.token || "").trim().toUpperCase() === savedCode);
+      if (!found) {
+        return {
+          valid: false,
+          reason: `ไม่พบรหัส Token "${savedCode}" ในระบบ หรือ Token ถูกลบไปแล้ว กรุณากรอก Token ใหม่`
+        };
+      }
+      if (found.active === false) {
+        return {
+          valid: false,
+          reason: `Token ของ "${found.userName}" ถูกระงับการใช้งานชั่วคราว กรุณาติดต่อผู้ดูแลระบบ`
+        };
+      }
+      if (found.expiresAt && Date.now() > found.expiresAt) {
+        return {
+          valid: false,
+          reason: `Token ของ "${found.userName}" หมดอายุการใช้งานแล้ว กรุณาขอ Token ใหม่`
+        };
+      }
+
+      return { valid: true, tokenObj: found };
+    }
+
+    function evaluateAccessAndRender() {
+      if (!state.isFirebaseLoaded) return;
+
+      const loadingScreen = document.getElementById("initialLoadingScreen");
+      const gateScreen = document.getElementById("tokenGateScreen");
+      const mainContent = document.getElementById("mainPortalContent");
+      const userBadge = document.getElementById("activeUserTokenBadge");
+      const userLabel = document.getElementById("activeUserTokenLabel");
+      const gateAlert = document.getElementById("tokenGateAlert");
+      const gateAlertText = document.getElementById("tokenGateAlertText");
+
+      loadingScreen.classList.add("hidden");
+
+      const tokenStatus = getSavedTokenValidation();
+
+      // Update top status bar user badge if valid token exists
+      if (tokenStatus.valid) {
+        userBadge.classList.remove("hidden");
+        userBadge.classList.add("inline-flex");
+        userLabel.textContent = tokenStatus.tokenObj.userName;
+      } else {
+        userBadge.classList.add("hidden");
+        userBadge.classList.remove("inline-flex");
+      }
+
+      // Authorize if Admin OR Valid User Token
+      if (state.isAdmin || tokenStatus.valid) {
+        gateScreen.classList.add("hidden");
+        mainContent.classList.remove("hidden");
+
+        updateAdminUI();
+        renderCategoryTabs();
+        renderCards();
+        renderCategoryManageList();
+        renderIssuedTokensList();
+      } else {
+        // Block access completely & clear rendered cards from DOM
+        mainContent.classList.add("hidden");
+        document.getElementById("cardsContainer").innerHTML = "";
+        document.getElementById("categoryTabsContainer").innerHTML = "";
+        gateScreen.classList.remove("hidden");
+
+        if (tokenStatus.reason) {
+          localStorage.removeItem(USER_TOKEN_STORAGE_KEY);
+          gateAlertText.textContent = tokenStatus.reason;
+          gateAlert.classList.remove("hidden");
+        } else {
+          gateAlert.classList.add("hidden");
+        }
+      }
+    }
+
+    window.submitTokenGate = function (e) {
+      e.preventDefault();
+      const input = document.getElementById("tokenGateInput");
+      const entered = (input.value || "").trim().toUpperCase();
+      if (!entered) return;
+
+      const found = state.tokens.find((t) => (t.token || "").trim().toUpperCase() === entered);
+      if (!found) {
+        Swal.fire({
+          icon: "error",
+          title: "Token ไม่ถูกต้อง",
+          text: "ไม่พบรหัส Token นี้ในระบบ กรุณาตรวจสอบตัวอักษรอีกครั้ง",
+          background: "#1e293b",
+          color: "#f8fafc",
+          confirmButtonColor: "#2563eb"
+        });
         return;
       }
 
-      const found = state.tokens.find((t) => t.token === urlToken.trim());
-      if (found && found.active !== false) {
-        const isExpired = found.expiresAt && Date.now() > found.expiresAt;
-        if (!isExpired) {
-          badge.classList.remove("hidden");
-          badge.classList.add("inline-flex");
-          label.textContent = found.userName;
-          return;
-        }
+      if (found.active === false) {
+        Swal.fire({
+          icon: "warning",
+          title: "Token ถูกระงับการใช้งาน",
+          text: "รหัส Token นี้ถูกระงับชั่วคราว กรุณาติดต่อผู้ดูแลระบบ",
+          background: "#1e293b",
+          color: "#f8fafc",
+          confirmButtonColor: "#2563eb"
+        });
+        return;
       }
-      badge.classList.add("hidden");
-      badge.classList.remove("inline-flex");
-    }
+
+      if (found.expiresAt && Date.now() > found.expiresAt) {
+        Swal.fire({
+          icon: "warning",
+          title: "Token หมดอายุแล้ว",
+          text: "รหัส Token นี้หมดอายุการใช้งานแล้ว กรุณาขอ Token ใหม่จากผู้ดูแลระบบ",
+          background: "#1e293b",
+          color: "#f8fafc",
+          confirmButtonColor: "#2563eb"
+        });
+        return;
+      }
+
+      // Save valid token permanently in localStorage so user never has to enter it again
+      localStorage.setItem(USER_TOKEN_STORAGE_KEY, found.token);
+      input.value = "";
+      evaluateAccessAndRender();
+      Toast.fire({
+        icon: "success",
+        title: `ยินดีต้อนรับ ${found.userName}`
+      });
+    };
+
+    window.logoutUserToken = async function () {
+      const res = await Swal.fire({
+        icon: "question",
+        title: "ออกจากสิทธิ์ Token ปัจจุบัน?",
+        text: "ระบบจะล้างการจดจำ Token ในเครื่องนี้ และกลับไปหน้ากรอก Token",
+        background: "#1e293b",
+        color: "#f8fafc",
+        showCancelButton: true,
+        confirmButtonText: "ยืนยัน",
+        cancelButtonText: "ยกเลิก",
+        confirmButtonColor: "#2563eb",
+        cancelButtonColor: "#475569"
+      });
+
+      if (res.isConfirmed) {
+        localStorage.removeItem(USER_TOKEN_STORAGE_KEY);
+        evaluateAccessAndRender();
+        Toast.fire({ icon: "info", title: "ล้างการจดจำ Token เรียบร้อยแล้ว" });
+      }
+    };
 
     // Update Touch Timestamp in Firebase
     async function touchLastUpdated() {
@@ -1497,9 +1707,7 @@
       if (result.isConfirmed) {
         state.isAdmin = true;
         sessionStorage.setItem("she_ops_admin", "true");
-        updateAdminUI();
-        renderCategoryTabs();
-        renderCards();
+        evaluateAccessAndRender();
         Toast.fire({ icon: "success", title: "เข้าสู่ระบบ Admin Mode สำเร็จ" });
       }
     };
@@ -1507,9 +1715,7 @@
     window.logoutAdmin = function () {
       state.isAdmin = false;
       sessionStorage.removeItem("she_ops_admin");
-      updateAdminUI();
-      renderCategoryTabs();
-      renderCards();
+      evaluateAccessAndRender();
       Toast.fire({ icon: "info", title: "ออกจากระบบ Admin Mode แล้ว" });
     };
 
@@ -1611,7 +1817,6 @@
         return;
       }
 
-      // Populate category select
       const catSelect = document.getElementById("cardCategoryInput");
       catSelect.innerHTML = state.categories
         .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`)
