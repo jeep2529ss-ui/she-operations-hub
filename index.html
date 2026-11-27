@@ -78,6 +78,29 @@
       scrollbar-width: none;
     }
 
+    /* Smooth Card Slide & Hover Motion */
+    .hub-card-list {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.25s ease;
+      will-change: transform;
+    }
+    .hub-card-list:hover {
+      transform: translateX(10px);
+    }
+
+    .hub-card-grid {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.25s ease;
+      will-change: transform;
+    }
+    .hub-card-grid:hover {
+      transform: translateY(-6px);
+    }
+
     /* SweetAlert2 Prompt Font & High-Contrast Inputs */
     .swal2-popup {
       font-family: 'Prompt', sans-serif !important;
@@ -370,7 +393,7 @@
     </section>
 
     <!-- Cards Display Container -->
-    <section id="cardsContainer" class="space-y-8">
+    <section id="cardsContainer" class="space-y-9">
       <!-- Rendered dynamically -->
     </section>
 
@@ -842,146 +865,176 @@
       const themes = {
         blue: {
           light: {
-            card: "bg-white/95 hover:bg-white text-slate-900 border-blue-200/90 hover:border-blue-400 shadow-lg",
+            card: "bg-white hover:bg-blue-50/30 text-slate-900 border-slate-200/90 hover:border-blue-400 shadow-lg hover:shadow-blue-950/30",
             accentBar: "bg-blue-600",
-            iconBox: "bg-blue-100 text-blue-600 border border-blue-200",
-            groupBadge: "bg-blue-50 text-blue-700 border border-blue-200",
-            catBadge: "bg-slate-100 text-slate-600",
-            desc: "text-slate-600",
-            btn: "bg-blue-600 hover:bg-blue-700 text-white shadow-sm"
+            iconBox: "bg-blue-50 text-blue-600 border border-blue-200/80",
+            metaText: "text-slate-400",
+            groupText: "text-blue-600",
+            desc: "text-slate-500",
+            adminPill: "bg-slate-100/95 border-slate-200/90 text-slate-600",
+            adminBtnHover: "hover:bg-white hover:text-slate-900",
+            btn: "bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20"
           },
           medium: {
-            card: "bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-700 text-white border-blue-400/50 shadow-lg shadow-blue-950/40",
-            accentBar: "bg-white/80",
-            iconBox: "bg-white/20 text-white border border-white/25",
-            groupBadge: "bg-white/20 text-white border border-white/25",
-            catBadge: "bg-blue-900/40 text-blue-100",
-            desc: "text-blue-100",
-            btn: "bg-white text-blue-700 hover:bg-blue-50 font-semibold shadow-sm"
+            card: "bg-gradient-to-r from-blue-50 via-blue-50/90 to-white hover:from-blue-100/80 hover:to-white text-slate-900 border-blue-200 hover:border-blue-400 shadow-lg hover:shadow-blue-950/30",
+            accentBar: "bg-blue-600",
+            iconBox: "bg-blue-600 text-white shadow-sm",
+            metaText: "text-blue-700/70",
+            groupText: "text-blue-700",
+            desc: "text-slate-600",
+            adminPill: "bg-white/90 border-blue-200/80 text-slate-600",
+            adminBtnHover: "hover:bg-blue-50 hover:text-blue-700",
+            btn: "bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20"
           },
           dark: {
             card: "bg-slate-900/95 hover:bg-slate-900 text-slate-100 border-blue-500/40 hover:border-blue-400 shadow-lg shadow-black/40",
             accentBar: "bg-blue-500",
             iconBox: "bg-blue-500/15 text-blue-400 border border-blue-500/30",
-            groupBadge: "bg-blue-500/15 text-blue-300 border border-blue-500/30",
-            catBadge: "bg-slate-800 text-slate-300",
+            metaText: "text-slate-400",
+            groupText: "text-blue-400",
             desc: "text-slate-400",
-            btn: "bg-blue-600 hover:bg-blue-500 text-white"
+            adminPill: "bg-slate-800/95 border-slate-700 text-slate-300",
+            adminBtnHover: "hover:bg-slate-700 hover:text-white",
+            btn: "bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-950/40"
           }
         },
         amber: {
           light: {
-            card: "bg-white/95 hover:bg-white text-slate-900 border-amber-200/90 hover:border-amber-400 shadow-lg",
+            card: "bg-white hover:bg-amber-50/30 text-slate-900 border-slate-200/90 hover:border-amber-400 shadow-lg hover:shadow-amber-950/25",
             accentBar: "bg-amber-500",
-            iconBox: "bg-amber-100 text-amber-700 border border-amber-200",
-            groupBadge: "bg-amber-50 text-amber-800 border border-amber-200",
-            catBadge: "bg-slate-100 text-slate-600",
-            desc: "text-slate-600",
-            btn: "bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold shadow-sm"
+            iconBox: "bg-amber-50 text-amber-600 border border-amber-200/80",
+            metaText: "text-slate-400",
+            groupText: "text-amber-700",
+            desc: "text-slate-500",
+            adminPill: "bg-slate-100/95 border-slate-200/90 text-slate-600",
+            adminBtnHover: "hover:bg-white hover:text-slate-900",
+            btn: "bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/20"
           },
           medium: {
-            card: "bg-gradient-to-br from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-600 text-slate-950 border-amber-300/60 shadow-lg shadow-amber-950/40",
-            accentBar: "bg-slate-950/70",
-            iconBox: "bg-slate-950/15 text-slate-950 border border-slate-950/20",
-            groupBadge: "bg-slate-950/15 text-slate-950 border border-slate-950/20 font-semibold",
-            catBadge: "bg-amber-900/20 text-slate-900",
-            desc: "text-slate-900/85",
-            btn: "bg-slate-950 text-amber-300 hover:bg-slate-900 font-semibold shadow-sm"
+            card: "bg-gradient-to-r from-amber-50 via-amber-50/90 to-white hover:from-amber-100/80 hover:to-white text-slate-900 border-amber-200 hover:border-amber-400 shadow-lg hover:shadow-amber-950/25",
+            accentBar: "bg-amber-500",
+            iconBox: "bg-amber-500 text-white shadow-sm",
+            metaText: "text-amber-800/70",
+            groupText: "text-amber-800",
+            desc: "text-slate-600",
+            adminPill: "bg-white/90 border-amber-200/80 text-slate-600",
+            adminBtnHover: "hover:bg-amber-50 hover:text-amber-800",
+            btn: "bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/20"
           },
           dark: {
             card: "bg-slate-900/95 hover:bg-slate-900 text-slate-100 border-amber-500/40 hover:border-amber-400 shadow-lg shadow-black/40",
             accentBar: "bg-amber-500",
             iconBox: "bg-amber-500/15 text-amber-400 border border-amber-500/30",
-            groupBadge: "bg-amber-500/15 text-amber-300 border border-amber-500/30",
-            catBadge: "bg-slate-800 text-slate-300",
+            metaText: "text-slate-400",
+            groupText: "text-amber-400",
             desc: "text-slate-400",
+            adminPill: "bg-slate-800/95 border-slate-700 text-slate-300",
+            adminBtnHover: "hover:bg-slate-700 hover:text-white",
             btn: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold"
           }
         },
         emerald: {
           light: {
-            card: "bg-white/95 hover:bg-white text-slate-900 border-emerald-200/90 hover:border-emerald-400 shadow-lg",
-            accentBar: "bg-emerald-600",
-            iconBox: "bg-emerald-100 text-emerald-700 border border-emerald-200",
-            groupBadge: "bg-emerald-50 text-emerald-700 border border-emerald-200",
-            catBadge: "bg-slate-100 text-slate-600",
-            desc: "text-slate-600",
-            btn: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
+            card: "bg-white hover:bg-emerald-50/30 text-slate-900 border-slate-200/90 hover:border-emerald-400 shadow-lg hover:shadow-emerald-950/25",
+            accentBar: "bg-emerald-500",
+            iconBox: "bg-emerald-50 text-emerald-600 border border-emerald-200/80",
+            metaText: "text-slate-400",
+            groupText: "text-emerald-600",
+            desc: "text-slate-500",
+            adminPill: "bg-slate-100/95 border-slate-200/90 text-slate-600",
+            adminBtnHover: "hover:bg-white hover:text-slate-900",
+            btn: "bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/20"
           },
           medium: {
-            card: "bg-gradient-to-br from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-700 text-white border-emerald-400/50 shadow-lg shadow-emerald-950/40",
-            accentBar: "bg-white/80",
-            iconBox: "bg-white/20 text-white border border-white/25",
-            groupBadge: "bg-white/20 text-white border border-white/25",
-            catBadge: "bg-emerald-950/35 text-emerald-100",
-            desc: "text-emerald-100",
-            btn: "bg-white text-emerald-700 hover:bg-emerald-50 font-semibold shadow-sm"
+            card: "bg-gradient-to-r from-emerald-50 via-emerald-50/90 to-white hover:from-emerald-100/80 hover:to-white text-slate-900 border-emerald-200 hover:border-emerald-400 shadow-lg hover:shadow-emerald-950/25",
+            accentBar: "bg-emerald-500",
+            iconBox: "bg-emerald-500 text-white shadow-sm",
+            metaText: "text-emerald-700/75",
+            groupText: "text-emerald-700",
+            desc: "text-slate-600",
+            adminPill: "bg-white/90 border-emerald-200/80 text-slate-600",
+            adminBtnHover: "hover:bg-emerald-50 hover:text-emerald-700",
+            btn: "bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/20"
           },
           dark: {
             card: "bg-slate-900/95 hover:bg-slate-900 text-slate-100 border-emerald-500/40 hover:border-emerald-400 shadow-lg shadow-black/40",
             accentBar: "bg-emerald-500",
             iconBox: "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
-            groupBadge: "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30",
-            catBadge: "bg-slate-800 text-slate-300",
+            metaText: "text-slate-400",
+            groupText: "text-emerald-400",
             desc: "text-slate-400",
+            adminPill: "bg-slate-800/95 border-slate-700 text-slate-300",
+            adminBtnHover: "hover:bg-slate-700 hover:text-white",
             btn: "bg-emerald-600 hover:bg-emerald-500 text-white"
           }
         },
         rose: {
           light: {
-            card: "bg-white/95 hover:bg-white text-slate-900 border-rose-200/90 hover:border-rose-400 shadow-lg",
-            accentBar: "bg-rose-600",
-            iconBox: "bg-rose-100 text-rose-600 border border-rose-200",
-            groupBadge: "bg-rose-50 text-rose-700 border border-rose-200",
-            catBadge: "bg-slate-100 text-slate-600",
-            desc: "text-slate-600",
-            btn: "bg-rose-600 hover:bg-rose-700 text-white shadow-sm"
+            card: "bg-white hover:bg-rose-50/30 text-slate-900 border-slate-200/90 hover:border-rose-400 shadow-lg hover:shadow-rose-950/25",
+            accentBar: "bg-rose-500",
+            iconBox: "bg-rose-50 text-rose-600 border border-rose-200/80",
+            metaText: "text-slate-400",
+            groupText: "text-rose-600",
+            desc: "text-slate-500",
+            adminPill: "bg-slate-100/95 border-slate-200/90 text-slate-600",
+            adminBtnHover: "hover:bg-white hover:text-slate-900",
+            btn: "bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/20"
           },
           medium: {
-            card: "bg-gradient-to-br from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-700 text-white border-rose-400/50 shadow-lg shadow-rose-950/40",
-            accentBar: "bg-white/80",
-            iconBox: "bg-white/20 text-white border border-white/25",
-            groupBadge: "bg-white/20 text-white border border-white/25",
-            catBadge: "bg-rose-950/35 text-rose-100",
-            desc: "text-rose-100",
-            btn: "bg-white text-rose-700 hover:bg-rose-50 font-semibold shadow-sm"
+            card: "bg-gradient-to-r from-rose-50 via-rose-50/90 to-white hover:from-rose-100/80 hover:to-white text-slate-900 border-rose-200 hover:border-rose-400 shadow-lg hover:shadow-rose-950/25",
+            accentBar: "bg-rose-500",
+            iconBox: "bg-rose-500 text-white shadow-sm",
+            metaText: "text-rose-700/75",
+            groupText: "text-rose-700",
+            desc: "text-slate-600",
+            adminPill: "bg-white/90 border-rose-200/80 text-slate-600",
+            adminBtnHover: "hover:bg-rose-50 hover:text-rose-700",
+            btn: "bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/20"
           },
           dark: {
             card: "bg-slate-900/95 hover:bg-slate-900 text-slate-100 border-rose-500/40 hover:border-rose-400 shadow-lg shadow-black/40",
             accentBar: "bg-rose-500",
             iconBox: "bg-rose-500/15 text-rose-400 border border-rose-500/30",
-            groupBadge: "bg-rose-500/15 text-rose-300 border border-rose-500/30",
-            catBadge: "bg-slate-800 text-slate-300",
+            metaText: "text-slate-400",
+            groupText: "text-rose-400",
             desc: "text-slate-400",
+            adminPill: "bg-slate-800/95 border-slate-700 text-slate-300",
+            adminBtnHover: "hover:bg-slate-700 hover:text-white",
             btn: "bg-rose-600 hover:bg-rose-500 text-white"
           }
         },
         purple: {
           light: {
-            card: "bg-white/95 hover:bg-white text-slate-900 border-purple-200/90 hover:border-purple-400 shadow-lg",
+            card: "bg-white hover:bg-purple-50/30 text-slate-900 border-slate-200/90 hover:border-purple-400 shadow-lg hover:shadow-purple-950/25",
             accentBar: "bg-purple-600",
-            iconBox: "bg-purple-100 text-purple-600 border border-purple-200",
-            groupBadge: "bg-purple-50 text-purple-700 border border-purple-200",
-            catBadge: "bg-slate-100 text-slate-600",
-            desc: "text-slate-600",
-            btn: "bg-purple-600 hover:bg-purple-700 text-white shadow-sm"
+            iconBox: "bg-purple-50 text-purple-600 border border-purple-200/80",
+            metaText: "text-slate-400",
+            groupText: "text-purple-600",
+            desc: "text-slate-500",
+            adminPill: "bg-slate-100/95 border-slate-200/90 text-slate-600",
+            adminBtnHover: "hover:bg-white hover:text-slate-900",
+            btn: "bg-purple-600 hover:bg-purple-700 text-white shadow-md shadow-purple-600/20"
           },
           medium: {
-            card: "bg-gradient-to-br from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-700 text-white border-purple-400/50 shadow-lg shadow-purple-950/40",
-            accentBar: "bg-white/80",
-            iconBox: "bg-white/20 text-white border border-white/25",
-            groupBadge: "bg-white/20 text-white border border-white/25",
-            catBadge: "bg-purple-950/35 text-purple-100",
-            desc: "text-purple-100",
-            btn: "bg-white text-purple-700 hover:bg-purple-50 font-semibold shadow-sm"
+            card: "bg-gradient-to-r from-purple-50 via-purple-50/90 to-white hover:from-purple-100/80 hover:to-white text-slate-900 border-purple-200 hover:border-purple-400 shadow-lg hover:shadow-purple-950/25",
+            accentBar: "bg-purple-600",
+            iconBox: "bg-purple-600 text-white shadow-sm",
+            metaText: "text-purple-700/75",
+            groupText: "text-purple-700",
+            desc: "text-slate-600",
+            adminPill: "bg-white/90 border-purple-200/80 text-slate-600",
+            adminBtnHover: "hover:bg-purple-50 hover:text-purple-700",
+            btn: "bg-purple-600 hover:bg-purple-700 text-white shadow-md shadow-purple-600/20"
           },
           dark: {
             card: "bg-slate-900/95 hover:bg-slate-900 text-slate-100 border-purple-500/40 hover:border-purple-400 shadow-lg shadow-black/40",
             accentBar: "bg-purple-500",
             iconBox: "bg-purple-500/15 text-purple-400 border border-purple-500/30",
-            groupBadge: "bg-purple-500/15 text-purple-300 border border-purple-500/30",
-            catBadge: "bg-slate-800 text-slate-300",
+            metaText: "text-slate-400",
+            groupText: "text-purple-400",
             desc: "text-slate-400",
+            adminPill: "bg-slate-800/95 border-slate-700 text-slate-300",
+            adminBtnHover: "hover:bg-slate-700 hover:text-white",
             btn: "bg-purple-600 hover:bg-purple-500 text-white"
           }
         }
@@ -1048,7 +1101,7 @@
               workGroup: "Inventory & Parts",
               icon: "fa-solid fa-boxes-stacked",
               color: "emerald",
-              tone: "dark",
+              tone: "medium",
               hidden: false,
               order: 0
             }
@@ -1223,7 +1276,6 @@
         return;
       }
 
-      // Save valid token permanently in localStorage so user never has to enter it again
       localStorage.setItem(USER_TOKEN_STORAGE_KEY, found.token);
       input.value = "";
       evaluateAccessAndRender();
@@ -1355,7 +1407,7 @@
       container.innerHTML = html;
     }
 
-    // ==================== RENDER CARDS (LIST / GRID + AUTO CATEGORY GROUPING) ====================
+    // ==================== RENDER CARDS (LIST / GRID + AUTO CATEGORY GROUPING + SLIDE HOVER) ====================
     function renderCards() {
       const container = document.getElementById("cardsContainer");
       const emptyState = document.getElementById("emptyState");
@@ -1409,8 +1461,8 @@
           const visibleInCat = catCards.filter((c) => !c.hidden).length;
 
           groupedHtml += `
-            <div class="space-y-3.5">
-              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
                 <div class="flex items-center gap-2.5">
                   <span class="w-1.5 h-5 rounded-full bg-blue-500"></span>
                   <h2 class="text-base sm:text-lg font-semibold text-slate-100">${escapeHtml(cat.name)}</h2>
@@ -1429,8 +1481,8 @@
         const uncategorized = filtered.filter((c) => !catIndexMap.has(c.categoryId));
         if (uncategorized.length > 0) {
           groupedHtml += `
-            <div class="space-y-3.5">
-              <div class="flex items-center gap-2.5 border-b border-slate-800 pb-2">
+            <div class="space-y-4">
+              <div class="flex items-center gap-2.5 border-b border-slate-800 pb-2.5">
                 <span class="w-1.5 h-5 rounded-full bg-slate-500"></span>
                 <h2 class="text-base sm:text-lg font-semibold text-slate-300">อื่นๆ</h2>
               </div>
@@ -1455,9 +1507,9 @@
 
     function getLayoutWrapperClass() {
       if (state.viewMode === "grid") {
-        return "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5";
+        return "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6";
       }
-      return "flex flex-col gap-3";
+      return "flex flex-col gap-4";
     }
 
     function buildCardHtml(card, indexInGroup, totalInGroup, categoryName) {
@@ -1474,12 +1526,12 @@
 
       const adminControlsHtml = state.isAdmin
         ? `
-          <div class="flex items-center gap-1 bg-slate-950/85 backdrop-blur-md text-slate-200 px-2 py-1 rounded-xl border border-slate-700/80 shadow-md" onclick="event.stopPropagation()">
+          <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border shadow-2xs ${theme.adminPill}" onclick="event.stopPropagation()">
             <button
               type="button"
               onclick="moveCard('${escapeHtml(card.id)}', -1)"
               ${indexInGroup === 0 ? "disabled" : ""}
-              class="p-1.5 rounded-lg hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none text-xs transition-colors"
+              class="p-1.5 rounded-lg disabled:opacity-30 disabled:pointer-events-none text-xs transition-colors ${theme.adminBtnHover}"
               title="${prevTitle}"
             >
               <i class="fa-solid ${prevIcon}"></i>
@@ -1488,16 +1540,16 @@
               type="button"
               onclick="moveCard('${escapeHtml(card.id)}', 1)"
               ${indexInGroup === totalInGroup - 1 ? "disabled" : ""}
-              class="p-1.5 rounded-lg hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none text-xs transition-colors"
+              class="p-1.5 rounded-lg disabled:opacity-30 disabled:pointer-events-none text-xs transition-colors ${theme.adminBtnHover}"
               title="${nextTitle}"
             >
               <i class="fa-solid ${nextIcon}"></i>
             </button>
-            <div class="w-px h-3.5 bg-slate-700 mx-0.5"></div>
+            <div class="w-px h-4 bg-current opacity-20 mx-0.5"></div>
             <button
               type="button"
               onclick="toggleCardVisibility('${escapeHtml(card.id)}')"
-              class="p-1.5 rounded-lg hover:bg-slate-800 text-xs ${isHidden ? "text-amber-400" : "text-slate-300"} transition-colors"
+              class="p-1.5 rounded-lg text-xs ${isHidden ? "text-amber-500" : ""} transition-colors ${theme.adminBtnHover}"
               title="${isHidden ? "แสดงการ์ดนี้" : "ซ่อนการ์ดชั่วคราว"}"
             >
               <i class="fa-solid ${isHidden ? "fa-eye-slash" : "fa-eye"}"></i>
@@ -1505,7 +1557,7 @@
             <button
               type="button"
               onclick="openCardModal('${escapeHtml(card.id)}')"
-              class="p-1.5 rounded-lg hover:bg-blue-600/30 text-blue-300 text-xs transition-colors"
+              class="p-1.5 rounded-lg text-xs transition-colors ${theme.adminBtnHover}"
               title="แก้ไขการ์ด"
             >
               <i class="fa-solid fa-pen"></i>
@@ -1513,7 +1565,7 @@
             <button
               type="button"
               onclick="deleteCardConfirm('${escapeHtml(card.id)}')"
-              class="p-1.5 rounded-lg hover:bg-rose-600/30 text-rose-400 text-xs transition-colors"
+              class="p-1.5 rounded-lg hover:bg-rose-500/15 hover:text-rose-600 text-xs transition-colors"
               title="ลบการ์ด"
             >
               <i class="fa-solid fa-trash"></i>
@@ -1528,42 +1580,55 @@
           </span>`
         : "";
 
+      // ENLARGED LIST VIEW CARD WITH SLIDE-RIGHT HOVER EFFECT
       if (state.viewMode === "list") {
         return `
-          <article class="group relative rounded-2xl border transition-all duration-200 overflow-hidden ${theme.card} ${hiddenClasses}">
-            <div class="absolute left-0 top-0 bottom-0 w-1.5 ${theme.accentBar}"></div>
-            <div class="pl-5 pr-4 py-3.5 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
-              <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
-                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-lg sm:text-xl shrink-0 ${theme.iconBox}">
+          <article class="hub-card-list group relative rounded-2xl border overflow-hidden ${theme.card} ${hiddenClasses}">
+            <!-- Left Colored Accent Bar (expands slightly on hover) -->
+            <div class="absolute left-0 top-0 bottom-0 w-2 group-hover:w-2.5 transition-all duration-300 ${theme.accentBar}"></div>
+
+            <div class="pl-6 pr-5 sm:pl-7 sm:pr-6 py-5 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <!-- Left: Large Icon + 3-Tier Content -->
+              <div class="flex items-center gap-4 sm:gap-5 min-w-0 flex-1">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-2xl shrink-0 transition-transform duration-300 group-hover:scale-105 ${theme.iconBox}">
                   <i class="${safeIcon}"></i>
                 </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-2 mb-1">
-                    <h3 class="text-base sm:text-lg font-bold truncate">${escapeHtml(card.title)}</h3>
+
+                <div class="min-w-0 flex-1 space-y-1">
+                  <!-- Row 1: Category & Work Group Meta -->
+                  <div class="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+                    <span class="${theme.metaText}">${escapeHtml(categoryName)}</span>
                     ${
                       card.workGroup
-                        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${theme.groupBadge}">${escapeHtml(card.workGroup)}</span>`
+                        ? `<span class="${theme.groupText}">${escapeHtml(card.workGroup)}</span>`
                         : ""
                     }
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${theme.catBadge}">${escapeHtml(categoryName)}</span>
                     ${hiddenBadgeHtml}
                   </div>
-                  <p class="text-xs sm:text-sm line-clamp-2 ${theme.desc}">
+
+                  <!-- Row 2: Large Bold Title -->
+                  <h3 class="text-lg sm:text-xl font-bold tracking-tight truncate">
+                    ${escapeHtml(card.title)}
+                  </h3>
+
+                  <!-- Row 3: Description -->
+                  <p class="text-sm sm:text-[15px] line-clamp-2 ${theme.desc}">
                     ${escapeHtml(card.description || "คลิกปุ่มเปิดลิงก์เพื่อเข้าใช้งานระบบ")}
                   </p>
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center justify-end gap-2.5 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-current/10">
+              <!-- Right: Admin Controls + Prominent Open Link Button -->
+              <div class="flex flex-wrap items-center justify-end gap-3 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-current/10">
                 ${adminControlsHtml}
                 <a
                   href="${escapeHtml(safeUrl)}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${theme.btn}"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${theme.btn}"
                 >
                   <span>เปิดลิงก์</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
                 </a>
               </div>
             </div>
@@ -1571,45 +1636,47 @@
         `;
       }
 
+      // ENLARGED GRID VIEW CARD WITH LIFT HOVER EFFECT
       return `
-        <article class="group relative rounded-2xl border transition-all duration-200 flex flex-col justify-between overflow-hidden ${theme.card} ${hiddenClasses}">
-          <div class="h-1.5 w-full ${theme.accentBar}"></div>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+        <article class="hub-card-grid group relative rounded-2xl border flex flex-col justify-between overflow-hidden ${theme.card} ${hiddenClasses}">
+          <div class="h-2 w-full ${theme.accentBar}"></div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
             <div>
-              <div class="flex items-start justify-between gap-3 mb-3.5">
-                <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 ${theme.iconBox}">
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shrink-0 transition-transform duration-300 group-hover:scale-105 ${theme.iconBox}">
                   <i class="${safeIcon}"></i>
                 </div>
                 <div class="flex flex-wrap items-center justify-end gap-1.5">
                   ${hiddenBadgeHtml}
-                  ${
-                    card.workGroup
-                      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${theme.groupBadge}">${escapeHtml(card.workGroup)}</span>`
-                      : ""
-                  }
                 </div>
               </div>
 
-              <div class="mb-1.5">
-                <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium mb-1.5 ${theme.catBadge}">${escapeHtml(categoryName)}</span>
-                <h3 class="text-lg font-bold leading-snug">${escapeHtml(card.title)}</h3>
+              <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1">
+                <span class="${theme.metaText}">${escapeHtml(categoryName)}</span>
+                ${
+                  card.workGroup
+                    ? `<span class="${theme.groupText}">&bull; ${escapeHtml(card.workGroup)}</span>`
+                    : ""
+                }
               </div>
 
-              <p class="text-xs sm:text-sm leading-relaxed line-clamp-3 ${theme.desc}">
+              <h3 class="text-lg sm:text-xl font-bold leading-snug mb-1.5">${escapeHtml(card.title)}</h3>
+
+              <p class="text-sm leading-relaxed line-clamp-3 ${theme.desc}">
                 ${escapeHtml(card.description || "คลิกปุ่มเปิดลิงก์เพื่อเข้าใช้งานระบบ")}
               </p>
             </div>
 
-            <div class="pt-3 border-t border-current/10 flex flex-col gap-2.5">
+            <div class="pt-4 border-t border-current/10 flex flex-col gap-3">
               ${state.isAdmin ? `<div class="flex justify-end">${adminControlsHtml}</div>` : ""}
               <a
                 href="${escapeHtml(safeUrl)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${theme.btn}"
+                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${theme.btn}"
               >
-                <span>เปิดลิงก์ระบบ</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                <span>เปิดลิงก์</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
               </a>
             </div>
           </div>
