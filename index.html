@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Home Operations Hub | ศูนย์รวมลิงก์ระบบงาน Smart Home</title>
+
+  <!-- Google Fonts: Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    body {
+      background-color: #0f172a;
+      font-family: 'Prompt', sans-serif;
+      color: #f8fafc;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Hide scrollbar for category tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* SweetAlert2 Prompt Font & High-Contrast Inputs */
+    .swal2-popup {
+      font-family: 'Prompt', sans-serif !important;
+      border-radius: 1rem !important;
+    }
+    .swal2-input,
+    .swal2-select,
+    .swal2-textarea {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 0.625rem !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0f172a] text-slate-100 flex flex-col selection:bg-blue-500 selection:text-white">
+
+  <!-- Top Status Bar -->
+  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between text-xs sm:text-sm">
+      <!-- Firebase Connection Status & Last Updated -->
+      <div class="flex items-center gap-3 sm:gap-5 overflow-x-auto no-scrollbar">
+        <div id="firebaseStatusBadge" class="flex items-center gap-2 shrink-0 text-amber-400">
+          <span id="firebaseStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="firebaseStatusText" class="font-medium">กำลังเชื่อมต่อ Firebase...</span>
+        </div>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <div class="flex items-center gap-1.5 text-slate-400 shrink-0">
+          <i class="fa-regular fa-clock text-slate-500"></i>
+          <span>อัปเดตล่าสุด:</span>
+          <span id="lastUpdatedText" class="text-slate-200 font-medium">-</span>
+        </div>
+        <div id="activeUserTokenBadge" class="hidden items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs shrink-0">
+          <i class="fa-solid fa-shield-check"></i>
+          <span id="activeUserTokenLabel">Verified User</span>
+        </div>
+      </div>
+
+      <!-- Admin Trigger / Status -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="adminToggleBtn"
+          onclick="handleAdminAuthClick()"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
+        >
+          <i class="fa-solid fa-lock text-amber-400"></i>
+          <span>Admin Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- White Glass Panel Header -->
+    <section class="bg-white/95 backdrop-blur-xl text-slate-900 rounded-2xl shadow-2xl border border-white/40 p-5 sm:p-7 transition-all">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <!-- Brand / Two-Tone Title -->
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold tracking-wide mb-2.5">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Beyond Service Generation</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight">
+            <span class="text-slate-900">Smart Home</span>
+            <span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 bg-clip-text text-transparent">Operations Hub</span>
+          </h1>
+          <p class="text-slate-600 text-sm sm:text-base mt-1 font-normal">
+            ศูนย์รวมลิงก์ระบบงาน Smart Home
+          </p>
+        </div>
+
+        <!-- Search & View Mode Switcher -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          <!-- Search Box -->
+          <div class="relative flex-1 sm:w-80">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input
+              type="text"
+              id="searchInput"
+              oninput="handleSearch(this.value)"
+              placeholder="ค้นหาชื่อระบบ, คำอธิบาย, กลุ่มงาน..."
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-100/90 hover:bg-slate-100 focus:bg-white text-slate-900 placeholder-slate-400 text-sm border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
+            />
+            <button
+              id="clearSearchBtn"
+              onclick="clearSearch()"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-sm"
+              title="ล้างคำค้นหา"
+            >
+              <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+          </div>
+
+          <!-- View Switcher: List / Grid (Default: List) -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0 self-start sm:self-auto" role="group" aria-label="สลับมุมมอง">
+            <button
+              type="button"
+              id="btnViewList"
+              onclick="setViewMode('list')"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all"
+            >
+              <i class="fa-solid fa-list-ul"></i>
+              <span>แบบรายการ (List)</span>
+            </button>
+            <button
+              type="button"
+              id="btnViewGrid"
+              onclick="setViewMode('grid')"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all"
+            >
+              <i class="fa-solid fa-grip"></i>
+              <span>แบบกริด (Grid)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between gap-3">
+        <div id="categoryTabsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 flex-1">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Control Toolbar (Visible only when Admin Mode is unlocked) -->
+    <section id="adminToolbar" class="hidden bg-slate-900/95 border border-amber-500/40 rounded-2xl p-4 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center">
+            <i class="fa-solid fa-shield-halved"></i>
+          </span>
+          <div>
+            <h2 class="text-sm font-semibold text-amber-300">แผงควบคุมผู้ดูแลระบบ (Admin Mode)</h2>
+            <p class="text-xs text-slate-400">จัดการการ์ดระบบงาน หมวดหมู่ สร้าง Token ผู้ใช้งาน และสำรองข้อมูล</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            onclick="openCardModal()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-medium shadow-sm transition-all"
+          >
+            <i class="fa-solid fa-plus"></i>
+            <span>เพิ่มลิงก์ระบบ</span>
+          </button>
+
+          <button
+            onclick="openCategoryModal()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium shadow-sm transition-all"
+          >
+            <i class="fa-solid fa-folder-tree"></i>
+            <span>จัดการหมวดหมู่</span>
+          </button>
+
+          <button
+            onclick="openTokenModal()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-medium shadow-sm transition-all"
+          >
+            <i class="fa-solid fa-key"></i>
+            <span>Gen Token</span>
+          </button>
+
+          <div class="h-6 w-px bg-slate-700 hidden sm:block mx-0.5"></div>
+
+          <button
+            onclick="exportBackupJson()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition-all"
+            title="สำรองข้อมูลทั้งหมดเป็นไฟล์ JSON"
+          >
+            <i class="fa-solid fa-download text-cyan-400"></i>
+            <span>สำรองข้อมูล (.json)</span>
+          </button>
+
+          <label
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition-all cursor-pointer"
+            title="กู้คืนข้อมูลจากไฟล์ JSON"
+          >
+            <i class="fa-solid fa-upload text-teal-400"></i>
+            <span>กู้คืน (.json)</span>
+            <input type="file" id="restoreFileInput" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+          </label>
+
+          <button
+            onclick="clearAllCardsConfirm()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-900/80 text-rose-300 border border-rose-800/70 text-xs font-medium transition-all"
+            title="ลบการ์ดทั้งหมดโดยยังเก็บหมวดหมู่และรหัสผ่านไว้"
+          >
+            <i class="fa-solid fa-broom"></i>
+            <span>ล้างข้อมูลการ์ดทั้งหมด</span>
+          </button>
+
+          <button
+            onclick="openChangePinModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-medium transition-all"
+          >
+            <i class="fa-solid fa-user-lock"></i>
+            <span>เปลี่ยนรหัสผ่าน</span>
+          </button>
+
+          <button
+            onclick="logoutAdmin()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium transition-all"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>ออกจากระบบ</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards Display Container -->
+    <section id="cardsContainer" class="space-y-8">
+      <!-- Rendered dynamically -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-slate-900/60 border border-slate-800 rounded-2xl">
+      <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+        <i class="fa-solid fa-folder-open"></i>
+      </div>
+      <h3 class="text-lg font-semibold text-slate-200">ไม่พบรายการระบบงาน</h3>
+      <p id="emptyStateSubtext" class="text-sm text-slate-400 mt-1">ยังไม่มีลิงก์ระบบงานในหมวดหมู่นี้ หรือไม่พบข้อมูลที่ตรงกับคำค้นหา</p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-5 mt-10 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      Smart Home Operations Hub &bull; Beyond Service Generation
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: ADD / EDIT CARD ==================== -->
+  <div id="cardModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden my-8">
+      <div class="px-6 py-4 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between">
+        <h3 id="cardModalTitle" class="text-lg font-semibold text-white flex items-center gap-2">
+          <i class="fa-solid fa-plus-circle text-blue-400"></i>
+          <span>เพิ่มลิงก์ระบบงานใหม่</span>
+        </h3>
+        <button onclick="closeCardModal()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="cardForm" onsubmit="saveCardForm(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="cardIdInput" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Title -->
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">ชื่อระบบงาน <span class="text-rose-400">*</span></label>
+            <input
+              type="text"
+              id="cardTitleInput"
+              required
+              placeholder="เช่น GSPN Service Portal"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
+            />
+          </div>
+
+          <!-- Work Group -->
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">กลุ่มงาน (Work Group) <span class="text-rose-400">*</span></label>
+            <input
+              type="text"
+              id="cardWorkGroupInput"
+              list="workGroupSuggestions"
+              required
+              placeholder="เช่น CE, MX, Inventory, CSO"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
+            />
+            <datalist id="workGroupSuggestions">
+              <option value="Service Operations"></option>
+              <option value="CE Service"></option>
+              <option value="MX Service"></option>
+              <option value="Inventory & Parts"></option>
+              <option value="CSO & Front Desk"></option>
+              <option value="KPI & Reporting"></option>
+              <option value="SOP & Training"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <!-- URL -->
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">ลิงก์ปลายทาง (URL) <span class="text-rose-400">*</span></label>
+          <input
+            type="text"
+            id="cardUrlInput"
+            required
+            placeholder="https://..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
+          />
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">คำอธิบายระบบงาน</label>
+          <textarea
+            id="cardDescInput"
+            rows="2"
+            placeholder="รายละเอียดสั้นๆ เกี่ยวกับการใช้งานระบบนี้..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Category -->
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">หมวดหมู่ <span class="text-rose-400">*</span></label>
+            <select
+              id="cardCategoryInput"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
+            ></select>
+          </div>
+
+          <!-- Color -->
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">สีการ์ด (Color)</label>
+            <select
+              id="cardColorInput"
+              onchange="updateCardPreview()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
+            >
+              <option value="blue">Blue (น้ำเงิน)</option>
+              <option value="amber">Amber (เหลืองอำพัน)</option>
+              <option value="emerald">Emerald (เขียวมรกต)</option>
+              <option value="rose">Rose (แดงกุหลาบ)</option>
+              <option value="purple">Purple (ม่วง)</option>
+            </select>
+          </div>
+
+          <!-- Tone -->
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">โทนสี (Tone)</label>
+            <select
+              id="cardToneInput"
+              onchange="updateCardPreview()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 outline-none text-sm"
+            >
+              <option value="light">Light (สว่าง)</option>
+              <option value="medium">Medium (สีเข้มสด)</option>
+              <option value="dark">Dark (ดาร์กโทน)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Icon Picker -->
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">ไอคอนระบบงาน (FontAwesome 6)</label>
+          <div class="flex items-center gap-2 mb-2">
+            <div id="iconPreviewBox" class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shrink-0">
+              <i id="iconPreviewEl" class="fa-solid fa-link"></i>
+            </div>
+            <input
+              type="text"
+              id="cardIconInput"
+              oninput="syncIconPreview(this.value)"
+              value="fa-solid fa-link"
+              placeholder="เช่น fa-solid fa-screwdriver-wrench"
+              class="w-full px-3.5 py-2 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-blue-500 outline-none text-sm font-mono"
+            />
+          </div>
+          <!-- Quick Icon Palette -->
+          <div id="quickIconGrid" class="grid grid-cols-8 sm:grid-cols-12 gap-1.5 p-2.5 bg-slate-800/80 rounded-xl border border-slate-700">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Visibility Checkbox -->
+        <div class="flex items-center justify-between pt-1">
+          <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-300">
+            <input type="checkbox" id="cardHiddenInput" class="w-4 h-4 rounded bg-white text-blue-600 border-slate-300 focus:ring-blue-500" />
+            <span>ซ่อนการ์ดนี้ชั่วคราว (เฉพาะ Admin เท่านั้นที่มองเห็น)</span>
+          </label>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            onclick="closeCardModal()"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition-all"
+          >
+            ยกเลิก
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/20 transition-all"
+          >
+            <i class="fa-solid fa-floppy-disk mr-1.5"></i>บันทึกข้อมูล
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: CATEGORY MANAGEMENT ==================== -->
+  <div id="categoryModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden my-8">
+      <div class="px-6 py-4 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between">
+        <h3 class="text-lg font-semibold text-white flex items-center gap-2">
+          <i class="fa-solid fa-folder-tree text-indigo-400"></i>
+          <span>จัดการหมวดหมู่ระบบงาน</span>
+        </h3>
+        <button onclick="closeCategoryModal()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Add Category Form -->
+        <form onsubmit="addNewCategory(event)" class="flex items-center gap-2">
+          <input
+            type="text"
+            id="newCategoryNameInput"
+            required
+            placeholder="ชื่อหมวดหมู่ใหม่..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 outline-none text-sm"
+          />
+          <button
+            type="submit"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium shrink-0 transition-all"
+          >
+            <i class="fa-solid fa-plus mr-1"></i>เพิ่มหมวดหมู่
+          </button>
+        </form>
+
+        <!-- Category List -->
+        <div class="space-y-2 max-h-80 overflow-y-auto pr-1" id="categoryManageList">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-800/60 border-t border-slate-800 flex justify-end">
+        <button
+          onclick="closeCategoryModal()"
+          class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-medium transition-all"
+        >
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: GEN TOKEN FOR USERS ==================== -->
+  <div id="tokenModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden my-8">
+      <div class="px-6 py-4 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between">
+        <h3 class="text-lg font-semibold text-white flex items-center gap-2">
+          <i class="fa-solid fa-key text-emerald-400"></i>
+          <span>Gen Token สำหรับผู้ใช้งาน (User Access Token)</span>
+        </h3>
+        <button onclick="closeTokenModal()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6 max-h-[82vh] overflow-y-auto">
+        <!-- Generate Token Form -->
+        <form onsubmit="generateUserToken(event)" class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">ชื่อผู้ใช้งาน / สาขา / แผนก <span class="text-rose-400">*</span></label>
+              <input
+                type="text"
+                id="tokenUserNameInput"
+                required
+                placeholder="เช่น สาขาระยอง - CSO01"
+                class="w-full px-3 py-2 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-emerald-500 outline-none text-sm"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">สิทธิ์ / ประเภทการใช้งาน</label>
+              <select
+                id="tokenRoleInput"
+                class="w-full px-3 py-2 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-emerald-500 outline-none text-sm"
+              >
+                <option value="User (ผู้ใช้งานทั่วไป)">User (ผู้ใช้งานทั่วไป)</option>
+                <option value="Branch Staff (เจ้าหน้าที่สาขา)">Branch Staff (เจ้าหน้าที่สาขา)</option>
+                <option value="Supervisor (หัวหน้างาน)">Supervisor (หัวหน้างาน)</option>
+                <option value="API / Extension">API / Extension</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">อายุการใช้งาน Token</label>
+              <select
+                id="tokenExpiryInput"
+                class="w-full px-3 py-2 rounded-xl bg-white text-slate-900 border border-slate-300 focus:border-emerald-500 outline-none text-sm"
+              >
+                <option value="0">ไม่มีวันหมดอายุ (Lifetime)</option>
+                <option value="7">7 วัน</option>
+                <option value="30" selected>30 วัน</option>
+                <option value="90">90 วัน</option>
+                <option value="365">365 วัน (1 ปี)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+              <span>รูปแบบ Token:</span>
+              <select
+                id="tokenFormatInput"
+                class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 border border-slate-300 text-xs outline-none"
+              >
+                <option value="SH">SH-XXXX-XXXX-XXXX</option>
+                <option value="HEX">Hex 32-Characters</option>
+                <option value="UUID">UUID v4</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-600/20 transition-all"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>สร้าง Token ใหม่</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Newly Generated Token Highlight Box -->
+        <div id="latestGeneratedTokenBox" class="hidden bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-emerald-300 font-medium mb-1">
+                <i class="fa-solid fa-circle-check mr-1"></i>สร้าง Token สำเร็จสำหรับ: <span id="latestTokenOwner" class="font-bold text-white"></span>
+              </p>
+              <code id="latestTokenValue" class="text-base sm:text-lg font-mono font-bold text-emerald-200 tracking-wider select-all"></code>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="copyTextToClipboard(document.getElementById('latestTokenValue').textContent, 'คัดลอก Token เรียบร้อยแล้ว')"
+                class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition-all"
+              >
+                <i class="fa-regular fa-copy mr-1"></i>คัดลอก Token
+              </button>
+              <button
+                type="button"
+                onclick="copyTokenAccessUrl(document.getElementById('latestTokenValue').textContent)"
+                class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-xs font-medium transition-all"
+              >
+                <i class="fa-solid fa-link mr-1"></i>คัดลอกลิงก์แนบ Token
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Issued Tokens Table / List -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h4 class="text-sm font-semibold text-slate-200">รายการ Token ที่ออกให้ผู้ใช้งาน (<span id="tokenCountBadge">0</span>)</h4>
+          </div>
+          <div id="issuedTokensList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-800/60 border-t border-slate-800 flex justify-end">
+        <button
+          onclick="closeTokenModal()"
+          class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-medium transition-all"
+        >
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE SDK v10 & APP LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      set,
+      update,
+      remove,
+      get
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    // Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkX49upGQnVB9esTfAuUipFpuYZibiXKo",
+      authDomain: "she-operations-hub.firebaseapp.com",
+      projectId: "she-operations-hub",
+      databaseURL: "https://she-operations-hub-default-rtdb.asia-southeast1.firebasedatabase.app"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Master Key (Hidden in code only - never shown in UI)
+    const MASTER_KEYS = ["๋JEEP2026", "JEEP2026"];
+
+    // Application State
+    let state = {
+      isAdmin: sessionStorage.getItem("she_ops_admin") === "true",
+      adminPin: "1234",
+      lastUpdated: null,
+      categories: [],
+      cards: [],
+      tokens: [],
+      activeCategory: "ALL",
+      searchQuery: "",
+      viewMode: localStorage.getItem("she_ops_view") || "list" // Default: list
+    };
+
+    // Quick Icons List
+    const QUICK_ICONS = [
+      "fa-solid fa-link",
+      "fa-solid fa-screwdriver-wrench",
+      "fa-solid fa-boxes-stacked",
+      "fa-solid fa-chart-line",
+      "fa-solid fa-clipboard-check",
+      "fa-solid fa-mobile-screen-button",
+      "fa-solid fa-tv",
+      "fa-solid fa-microchip",
+      "fa-solid fa-truck-fast",
+      "fa-solid fa-warehouse",
+      "fa-solid fa-headset",
+      "fa-solid fa-users-gear",
+      "fa-solid fa-file-excel",
+      "fa-solid fa-book-open",
+      "fa-solid fa-qrcode",
+      "fa-solid fa-print",
+      "fa-solid fa-calendar-check",
+      "fa-solid fa-shield-halved",
+      "fa-solid fa-bolt",
+      "fa-solid fa-globe",
+      "fa-solid fa-database",
+      "fa-solid fa-gauge-high",
+      "fa-solid fa-award",
+      "fa-solid fa-gears"
+    ];
+
+    // Toast Helper (SweetAlert2 top-end)
+    const Toast = Swal.mixin({
+      toast: true,
+      position: "top-end",
+      showConfirmButton: false,
+      timer: 2600,
+      timerProgressBar: true,
+      background: "#1e293b",
+      color: "#f8fafc"
+    });
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Format Date/Time
+    function formatDateTime(ts) {
+      if (!ts) return "-";
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return "-";
+      return d.toLocaleString("th-TH", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    // Card Theme Generator (5 Colors x 3 Tones: light, medium, dark)
+    function getCardThemeClasses(color, tone) {
+      const c = ["blue", "amber", "emerald", "rose", "purple"].includes(color) ? color : "blue";
+      const t = ["light", "medium", "dark"].includes(tone) ? tone : "light";
+
+      const themes = {
+        blue: {
+          light: {
+            card: "bg-white/95 hover:bg-white text-slate-900 border-blue-200/90 hover:border-blue-400 shadow-lg",
+            accentBar: "bg-blue-600",
+            iconBox: "bg-blue-100 text-blue-600 border border-blue-200",
+            groupBadge: "bg-blue-50 text-blue-700 border border-blue-200",
+            catBadge: "bg-slate-100 text-slate-600",
+            desc: "text-slate-600",
+            btn: "bg-blue-600 hover:bg-blue-700 text-white shadow-sm"
+          },
+          medium: {
+            card: "bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-700 text-white border-blue-400/50 shadow-lg shadow-blue-950/40",
+            accentBar: "bg-white/80",
+            iconBox: "bg-white/20 text-white border border-white/25",
+            groupBadge: "bg-white/20 text-white border border-white/25",
+            catBadge: "bg-blue-900/40 text-blue-100",
+            desc: "text-blue-100",
+            btn: "bg-white text-blue-700 hover:bg-blue-50 font-semibold shadow-sm"
+          },
+          dark: {
+            card: "bg-slate-900/95 hover:bg-slate-900 text-slate-100 border-blue-500/40 hover:border-blue-400 shadow-lg shadow-black/40",
+            accentBar: "bg-blue-500",
+            iconBox: "bg-blue-500/15 text-blue-400 border border-blue-500/30",
+            groupBadge: "bg-blue-500/15 text-blue-300 border border-blue-500/30",
+            catBadge: "bg-slate-800 text-slate-300",
+            desc: "text-slate-400",
+            btn: "bg-blue-600 hover:bg-blue-500 text-white"
+          }
+        },
+        amber: {
+          light: {
+            card: "bg-white/95 hover:bg-white text-slate-900 border-amber-200/90 hover:border-amber-400 shadow-lg",
+            accentBar: "bg-amber-500",
+            iconBox: "bg-amber-100 text-amber-700 border border-amber-200",
+            groupBadge: "bg-amber-50 text-amber-800 border border-amber-200",
+            catBadge: "bg-slate-100 text-slate-600",
+            desc: "text-slate-600",
+            btn: "bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold shadow-sm"
+          },
+          medium: {
+            card: "bg-gradient-to-br from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-600 text-slate-950 border-amber-300/60 shadow-lg shadow-amber-950/40",
+            accentBar: "bg-slate-950/70",
+            iconBox: "bg-slate-950/15 text-slate-950 border border-slate-950/20",
+            groupBadge: "bg-slate-950/15 text-slate-950 border border-slate-950/20 font-semibold",
+            catBadge: "bg-amber-900/20 text-slate-900",
+            desc: "text-slate-900/85",
+            btn: "bg-slate-950 text-amber-300 hover:bg-slate-900 font-semibold shadow-sm"
+          },
+          dark: {
+            card: "bg-slate-900/95 hover:bg-slate-900 text-slate-100 border-amber-500/40 hover:border-amber-400 shadow-lg shadow-black/40",
+            accentBar: "bg-amber-500",
+            iconBox: "bg-amber-500/15 text-amber-400 border border-amber-500/30",
+            groupBadge: "bg-amber-500/15 text-amber-300 border border-amber-500/30",
+            catBadge: "bg-slate-800 text-slate-300",
+            desc: "text-slate-400",
+            btn: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold"
+          }
+        },
+        emerald: {
+          light: {
+            card: "bg-white/95 hover:bg-white text-slate-900 border-emerald-200/90 hover:border-emerald-400 shadow-lg",
+            accentBar: "bg-emerald-600",
+            iconBox: "bg-emerald-100 text-emerald-700 border border-emerald-200",
+            groupBadge: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+            catBadge: "bg-slate-100 text-slate-600",
+            desc: "text-slate-600",
+            btn: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
+          },
+          medium: {
+            card: "bg-gradient-to-br from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-700 text-white border-emerald-400/50 shadow-lg shadow-emerald-950/40",
+            accentBar: "bg-white/80",
+            iconBox: "bg-white/20 text-white border border-white/25",
+            groupBadge: "bg-white/20 text-white border border-white/25",
+            catBadge: "bg-emerald-950/35 text-emerald-100",
+            desc: "text-emerald-100",
+            btn: "bg-white text-emerald-700 hover:bg-emerald-50 font-semibold shadow-sm"
+          },
+          dark: {
+            card: "bg-slate-900/95 hover:bg-slate-900 text-slate-100 border-emerald-500/40 hover:border-emerald-400 shadow-lg shadow-black/40",
+            accentBar: "bg-emerald-500",
+            iconBox: "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
+            groupBadge: "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30",
+            catBadge: "bg-slate-800 text-slate-300",
+            desc: "text-slate-400",
+            btn: "bg-emerald-600 hover:bg-emerald-500 text-white"
+          }
+        },
+        rose: {
+          light: {
+            card: "bg-white/95 hover:bg-white text-slate-900 border-rose-200/90 hover:border-rose-400 shadow-lg",
+            accentBar: "bg-rose-600",
+            iconBox: "bg-rose-100 text-rose-600 border border-rose-200",
+            groupBadge: "bg-rose-50 text-rose-700 border border-rose-200",
+            catBadge: "bg-slate-100 text-slate-600",
+            desc: "text-slate-600",
+            btn: "bg-rose-600 hover:bg-rose-700 text-white shadow-sm"
+          },
+          medium: {
+            card: "bg-gradient-to-br from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-700 text-white border-rose-400/50 shadow-lg shadow-rose-950/40",
+            accentBar: "bg-white/80",
+            iconBox: "bg-white/20 text-white border border-white/25",
+            groupBadge: "bg-white/20 text-white border border-white/25",
+            catBadge: "bg-rose-950/35 text-rose-100",
+            desc: "text-rose-100",
+            btn: "bg-white text-rose-700 hover:bg-rose-50 font-semibold shadow-sm"
+          },
+          dark: {
+            card: "bg-slate-900/95 hover:bg-slate-900 text-slate-100 border-rose-500/40 hover:border-rose-400 shadow-lg shadow-black/40",
+            accentBar: "bg-rose-500",
+            iconBox: "bg-rose-500/15 text-rose-400 border border-rose-500/30",
+            groupBadge: "bg-rose-500/15 text-rose-300 border border-rose-500/30",
+            catBadge: "bg-slate-800 text-slate-300",
+            desc: "text-slate-400",
+            btn: "bg-rose-600 hover:bg-rose-500 text-white"
+          }
+        },
+        purple: {
+          light: {
+            card: "bg-white/95 hover:bg-white text-slate-900 border-purple-200/90 hover:border-purple-400 shadow-lg",
+            accentBar: "bg-purple-600",
+            iconBox: "bg-purple-100 text-purple-600 border border-purple-200",
+            groupBadge: "bg-purple-50 text-purple-700 border border-purple-200",
+            catBadge: "bg-slate-100 text-slate-600",
+            desc: "text-slate-600",
+            btn: "bg-purple-600 hover:bg-purple-700 text-white shadow-sm"
+          },
+          medium: {
+            card: "bg-gradient-to-br from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-700 text-white border-purple-400/50 shadow-lg shadow-purple-950/40",
+            accentBar: "bg-white/80",
+            iconBox: "bg-white/20 text-white border border-white/25",
+            groupBadge: "bg-white/20 text-white border border-white/25",
+            catBadge: "bg-purple-950/35 text-purple-100",
+            desc: "text-purple-100",
+            btn: "bg-white text-purple-700 hover:bg-purple-50 font-semibold shadow-sm"
+          },
+          dark: {
+            card: "bg-slate-900/95 hover:bg-slate-900 text-slate-100 border-purple-500/40 hover:border-purple-400 shadow-lg shadow-black/40",
+            accentBar: "bg-purple-500",
+            iconBox: "bg-purple-500/15 text-purple-400 border border-purple-500/30",
+            groupBadge: "bg-purple-500/15 text-purple-300 border border-purple-500/30",
+            catBadge: "bg-slate-800 text-slate-300",
+            desc: "text-slate-400",
+            btn: "bg-purple-600 hover:bg-purple-500 text-white"
+          }
+        }
+      };
+
+      return themes[c][t];
+    }
+
+    // Monitor Firebase Real-time Connection Status
+    const connectedRef = ref(db, ".info/connected");
+    onValue(connectedRef, (snap) => {
+      const badge = document.getElementById("firebaseStatusBadge");
+      const dot = document.getElementById("firebaseStatusDot");
+      const text = document.getElementById("firebaseStatusText");
+
+      if (snap.val() === true) {
+        badge.className = "flex items-center gap-2 shrink-0 text-emerald-400";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]";
+        text.textContent = "เชื่อมต่อ Firebase สำเร็จ (Real-time)";
+      } else {
+        badge.className = "flex items-center gap-2 shrink-0 text-rose-400";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping";
+        text.textContent = "ขาดการเชื่อมต่อ Firebase";
+      }
+    });
+
+    // Seed Default Data if DB is empty
+    async function seedInitialDataIfEmpty() {
+      const rootRef = ref(db);
+      const snapshot = await get(rootRef);
+      if (!snapshot.exists()) {
+        const now = Date.now();
+        const initialData = {
+          settings: {
+            adminPin: "1234",
+            lastUpdated: now
+          },
+          categories: {
+            cat_service: { id: "cat_service", name: "ระบบงานบริการ (Service)", order: 0 },
+            cat_inventory: { id: "cat_inventory", name: "คลังอะไหล่ & สต็อก (Inventory)", order: 1 },
+            cat_kpi: { id: "cat_kpi", name: "รายงาน & KPI (Reports)", order: 2 },
+            cat_sop: { id: "cat_sop", name: "คู่มือ & มาตรฐานงาน (SOP)", order: 3 }
+          },
+          cards: {
+            card_demo_1: {
+              id: "card_demo_1",
+              title: "GSPN Portal",
+              description: "ระบบจัดการใบงานซ่อม เบิกอะไหล่ และตรวจสอบสถานะงานบริการหลัก",
+              url: "https://biz2.samsungcsportal.com",
+              categoryId: "cat_service",
+              workGroup: "Service Operations",
+              icon: "fa-solid fa-screwdriver-wrench",
+              color: "blue",
+              tone: "light",
+              hidden: false,
+              order: 0
+            },
+            card_demo_2: {
+              id: "card_demo_2",
+              title: "ระบบตรวจสอบสต็อกอะไหล่",
+              description: "เช็กยอดคงเหลืออะไหล่และการรับเข้า-จ่ายออกประจำวัน",
+              url: "https://example.com",
+              categoryId: "cat_inventory",
+              workGroup: "Inventory & Parts",
+              icon: "fa-solid fa-boxes-stacked",
+              color: "emerald",
+              tone: "dark",
+              hidden: false,
+              order: 0
+            }
+          }
+        };
+        await set(rootRef, initialData);
+      }
+    }
+
+    // Listen to Root Data in Real-time
+    onValue(ref(db), (snapshot) => {
+      const data = snapshot.val();
+      if (!data) {
+        seedInitialDataIfEmpty();
+        return;
+      }
+
+      // Settings & PIN
+      const settings = data.settings || {};
+      state.adminPin = settings.adminPin ? String(settings.adminPin) : "1234";
+      state.lastUpdated = settings.lastUpdated || null;
+      document.getElementById("lastUpdatedText").textContent = formatDateTime(state.lastUpdated);
+
+      // Categories sorted by order
+      const rawCats = data.categories ? Object.values(data.categories) : [];
+      state.categories = rawCats.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+
+      // Validate activeCategory still exists
+      if (
+        state.activeCategory !== "ALL" &&
+        !state.categories.some((c) => c.id === state.activeCategory)
+      ) {
+        state.activeCategory = "ALL";
+      }
+
+      // Cards
+      const rawCards = data.cards ? Object.values(data.cards) : [];
+      state.cards = rawCards;
+
+      // Tokens
+      const rawTokens = data.tokens ? Object.values(data.tokens) : [];
+      state.tokens = rawTokens.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      // Validate URL query ?token=... if present
+      verifyUrlQueryToken();
+
+      // Re-render UI
+      updateAdminUI();
+      renderCategoryTabs();
+      renderCards();
+      renderCategoryManageList();
+      renderIssuedTokensList();
+    });
+
+    // Check URL ?token=... parameter
+    function verifyUrlQueryToken() {
+      const params = new URLSearchParams(window.location.search);
+      const urlToken = params.get("token");
+      const badge = document.getElementById("activeUserTokenBadge");
+      const label = document.getElementById("activeUserTokenLabel");
+
+      if (!urlToken) {
+        badge.classList.add("hidden");
+        badge.classList.remove("inline-flex");
+        return;
+      }
+
+      const found = state.tokens.find((t) => t.token === urlToken.trim());
+      if (found && found.active !== false) {
+        const isExpired = found.expiresAt && Date.now() > found.expiresAt;
+        if (!isExpired) {
+          badge.classList.remove("hidden");
+          badge.classList.add("inline-flex");
+          label.textContent = `${found.userName} (${found.role || "User"})`;
+          return;
+        }
+      }
+      badge.classList.add("hidden");
+      badge.classList.remove("inline-flex");
+    }
+
+    // Update Touch Timestamp in Firebase
+    async function touchLastUpdated() {
+      await update(ref(db, "settings"), {
+        lastUpdated: Date.now()
+      });
+    }
+
+    // ==================== VIEW & SEARCH CONTROLS ====================
+    window.setViewMode = function (mode) {
+      state.viewMode = mode === "grid" ? "grid" : "list";
+      localStorage.setItem("she_ops_view", state.viewMode);
+      updateViewToggleButtons();
+      renderCards();
+    };
+
+    function updateViewToggleButtons() {
+      const btnList = document.getElementById("btnViewList");
+      const btnGrid = document.getElementById("btnViewGrid");
+
+      if (state.viewMode === "list") {
+        btnList.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all";
+        btnGrid.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
+      } else {
+        btnGrid.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all";
+        btnList.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
+      }
+    }
+
+    window.handleSearch = function (val) {
+      state.searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+      renderCards();
+    };
+
+    window.clearSearch = function () {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      handleSearch("");
+      input.focus();
+    };
+
+    window.selectCategory = function (catId) {
+      state.activeCategory = catId;
+      renderCategoryTabs();
+      renderCards();
+    };
+
+    // ==================== RENDER CATEGORY TABS ====================
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabsContainer");
+      // Regular users only count visible cards; hidden cards are excluded from counts
+      const visibleCards = state.cards.filter((c) => !c.hidden);
+
+      const totalVisibleCount = visibleCards.length;
+      const isAllActive = state.activeCategory === "ALL";
+
+      let html = `
+        <button
+          onclick="selectCategory('ALL')"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
+            isAllActive
+              ? "bg-slate-900 text-white shadow-md"
+              : "bg-slate-100 hover:bg-slate-200/80 text-slate-700"
+          }"
+        >
+          <span>ทั้งหมด</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${
+            isAllActive ? "bg-blue-500 text-white" : "bg-white text-slate-700"
+          }">${totalVisibleCount}</span>
+        </button>
+      `;
+
+      state.categories.forEach((cat) => {
+        const count = visibleCards.filter((c) => c.categoryId === cat.id).length;
+        const hiddenCount = state.isAdmin
+          ? state.cards.filter((c) => c.categoryId === cat.id && c.hidden).length
+          : 0;
+        const active = state.activeCategory === cat.id;
+
+        html += `
+          <button
+            onclick="selectCategory('${escapeHtml(cat.id)}')"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
+              active
+                ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
+                : "bg-slate-100 hover:bg-slate-200/80 text-slate-700"
+            }"
+          >
+            <span>${escapeHtml(cat.name)}</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${
+              active ? "bg-white/20 text-white" : "bg-white text-slate-700"
+            }">${count}${hiddenCount > 0 ? ` <span class="opacity-75 text-[11px]">(+${hiddenCount} ซ่อน)</span>` : ""}</span>
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // ==================== RENDER CARDS (LIST / GRID + AUTO CATEGORY GROUPING) ====================
+    function renderCards() {
+      const container = document.getElementById("cardsContainer");
+      const emptyState = document.getElementById("emptyState");
+
+      // 1. Filter visibility (Admin sees hidden cards faded; regular users never see hidden cards)
+      let filtered = state.isAdmin
+        ? [...state.cards]
+        : state.cards.filter((c) => !c.hidden);
+
+      // 2. Filter by selected category
+      if (state.activeCategory !== "ALL") {
+        filtered = filtered.filter((c) => c.categoryId === state.activeCategory);
+      }
+
+      // 3. Filter by search query (Name, Description, Work Group)
+      if (state.searchQuery) {
+        const q = state.searchQuery;
+        filtered = filtered.filter((c) => {
+          const title = (c.title || "").toLowerCase();
+          const desc = (c.description || "").toLowerCase();
+          const group = (c.workGroup || "").toLowerCase();
+          return title.includes(q) || desc.includes(q) || group.includes(q);
+        });
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      // Map category index for sorting according to category tab order
+      const catIndexMap = new Map();
+      state.categories.forEach((cat, idx) => catIndexMap.set(cat.id, idx));
+
+      // Sort helper
+      const sortCards = (arr) =>
+        arr.sort((a, b) => {
+          const catA = catIndexMap.has(a.categoryId) ? catIndexMap.get(a.categoryId) : 9999;
+          const catB = catIndexMap.has(b.categoryId) ? catIndexMap.get(b.categoryId) : 9999;
+          if (catA !== catB) return catA - catB;
+          return (a.order ?? 9999) - (b.order ?? 9999);
+        });
+
+      filtered = sortCards(filtered);
+
+      // If "ALL" tab is selected, automatically group cards following the exact order of category tabs
+      if (state.activeCategory === "ALL") {
+        let groupedHtml = "";
+
+        state.categories.forEach((cat) => {
+          const catCards = filtered.filter((c) => c.categoryId === cat.id);
+          if (catCards.length === 0) return;
+
+          const visibleInCat = catCards.filter((c) => !c.hidden).length;
+
+          groupedHtml += `
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-5 rounded-full bg-blue-500"></span>
+                  <h2 class="text-base sm:text-lg font-semibold text-slate-100">${escapeHtml(cat.name)}</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs font-medium">
+                    ${visibleInCat} รายการ
+                  </span>
+                </div>
+              </div>
+              <div class="${getLayoutWrapperClass()}">
+                ${catCards.map((card, idx) => buildCardHtml(card, idx, catCards.length, cat.name)).join("")}
+              </div>
+            </div>
+          `;
+        });
+
+        // Fallback for any uncategorized cards if category was missing
+        const uncategorized = filtered.filter((c) => !catIndexMap.has(c.categoryId));
+        if (uncategorized.length > 0) {
+          groupedHtml += `
+            <div class="space-y-3.5">
+              <div class="flex items-center gap-2.5 border-b border-slate-800 pb-2">
+                <span class="w-1.5 h-5 rounded-full bg-slate-500"></span>
+                <h2 class="text-base sm:text-lg font-semibold text-slate-300">อื่นๆ</h2>
+              </div>
+              <div class="${getLayoutWrapperClass()}">
+                ${uncategorized.map((card, idx) => buildCardHtml(card, idx, uncategorized.length, "อื่นๆ")).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = groupedHtml;
+      } else {
+        const currentCat = state.categories.find((c) => c.id === state.activeCategory);
+        const catName = currentCat ? currentCat.name : "";
+        container.innerHTML = `
+          <div class="${getLayoutWrapperClass()}">
+            ${filtered.map((card, idx) => buildCardHtml(card, idx, filtered.length, catName)).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function getLayoutWrapperClass() {
+      if (state.viewMode === "grid") {
+        return "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5";
+      }
+      return "flex flex-col gap-3";
+    }
+
+    function buildCardHtml(card, indexInGroup, totalInGroup, categoryName) {
+      const theme = getCardThemeClasses(card.color, card.tone);
+      const isHidden = Boolean(card.hidden);
+      const hiddenClasses = isHidden ? "opacity-55 ring-2 ring-dashed ring-amber-400/70" : "";
+      const safeUrl = sanitizeUrl(card.url);
+      const safeIcon = escapeHtml(card.icon || "fa-solid fa-link");
+
+      // Reorder arrows: Up/Down in List view, Left/Right in Grid view
+      const prevIcon = state.viewMode === "grid" ? "fa-arrow-left" : "fa-arrow-up";
+      const nextIcon = state.viewMode === "grid" ? "fa-arrow-right" : "fa-arrow-down";
+      const prevTitle = state.viewMode === "grid" ? "เลื่อนไปทางซ้าย" : "เลื่อนขึ้น";
+      const nextTitle = state.viewMode === "grid" ? "เลื่อนไปทางขวา" : "เลื่อนลง";
+
+      const adminControlsHtml = state.isAdmin
+        ? `
+          <div class="flex items-center gap-1 bg-slate-950/85 backdrop-blur-md text-slate-200 px-2 py-1 rounded-xl border border-slate-700/80 shadow-md" onclick="event.stopPropagation()">
+            <button
+              type="button"
+              onclick="moveCard('${escapeHtml(card.id)}', -1)"
+              ${indexInGroup === 0 ? "disabled" : ""}
+              class="p-1.5 rounded-lg hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none text-xs transition-colors"
+              title="${prevTitle}"
+            >
+              <i class="fa-solid ${prevIcon}"></i>
+            </button>
+            <button
+              type="button"
+              onclick="moveCard('${escapeHtml(card.id)}', 1)"
+              ${indexInGroup === totalInGroup - 1 ? "disabled" : ""}
+              class="p-1.5 rounded-lg hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none text-xs transition-colors"
+              title="${nextTitle}"
+            >
+              <i class="fa-solid ${nextIcon}"></i>
+            </button>
+            <div class="w-px h-3.5 bg-slate-700 mx-0.5"></div>
+            <button
+              type="button"
+              onclick="toggleCardVisibility('${escapeHtml(card.id)}')"
+              class="p-1.5 rounded-lg hover:bg-slate-800 text-xs ${isHidden ? "text-amber-400" : "text-slate-300"} transition-colors"
+              title="${isHidden ? "แสดงการ์ดนี้" : "ซ่อนการ์ดชั่วคราว"}"
+            >
+              <i class="fa-solid ${isHidden ? "fa-eye-slash" : "fa-eye"}"></i>
+            </button>
+            <button
+              type="button"
+              onclick="openCardModal('${escapeHtml(card.id)}')"
+              class="p-1.5 rounded-lg hover:bg-blue-600/30 text-blue-300 text-xs transition-colors"
+              title="แก้ไขการ์ด"
+            >
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            <button
+              type="button"
+              onclick="deleteCardConfirm('${escapeHtml(card.id)}')"
+              class="p-1.5 rounded-lg hover:bg-rose-600/30 text-rose-400 text-xs transition-colors"
+              title="ลบการ์ด"
+            >
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `
+        : "";
+
+      const hiddenBadgeHtml = isHidden
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500 text-slate-950 shadow-sm">
+            <i class="fa-solid fa-eye-slash"></i>ซ่อนอยู่
+          </span>`
+        : "";
+
+      // LIST VIEW LAYOUT
+      if (state.viewMode === "list") {
+        return `
+          <article class="group relative rounded-2xl border transition-all duration-200 overflow-hidden ${theme.card} ${hiddenClasses}">
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 ${theme.accentBar}"></div>
+            <div class="pl-5 pr-4 py-3.5 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+              <!-- Left: Icon + Info -->
+              <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-lg sm:text-xl shrink-0 ${theme.iconBox}">
+                  <i class="${safeIcon}"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 class="text-base sm:text-lg font-bold truncate">${escapeHtml(card.title)}</h3>
+                    ${
+                      card.workGroup
+                        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${theme.groupBadge}">${escapeHtml(card.workGroup)}</span>`
+                        : ""
+                    }
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${theme.catBadge}">${escapeHtml(categoryName)}</span>
+                    ${hiddenBadgeHtml}
+                  </div>
+                  <p class="text-xs sm:text-sm line-clamp-2 ${theme.desc}">
+                    ${escapeHtml(card.description || "คลิกปุ่มเปิดลิงก์เพื่อเข้าใช้งานระบบ")}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Right: Admin Controls + Open Link Button -->
+              <div class="flex flex-wrap items-center justify-end gap-2.5 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-current/10">
+                ${adminControlsHtml}
+                <a
+                  href="${escapeHtml(safeUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${theme.btn}"
+                >
+                  <span>เปิดลิงก์</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      // GRID VIEW LAYOUT
+      return `
+        <article class="group relative rounded-2xl border transition-all duration-200 flex flex-col justify-between overflow-hidden ${theme.card} ${hiddenClasses}">
+          <div class="h-1.5 w-full ${theme.accentBar}"></div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <!-- Top Row: Icon & Badges -->
+              <div class="flex items-start justify-between gap-3 mb-3.5">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 ${theme.iconBox}">
+                  <i class="${safeIcon}"></i>
+                </div>
+                <div class="flex flex-wrap items-center justify-end gap-1.5">
+                  ${hiddenBadgeHtml}
+                  ${
+                    card.workGroup
+                      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${theme.groupBadge}">${escapeHtml(card.workGroup)}</span>`
+                      : ""
+                  }
+                </div>
+              </div>
+
+              <!-- Title & Category -->
+              <div class="mb-1.5">
+                <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium mb-1.5 ${theme.catBadge}">${escapeHtml(categoryName)}</span>
+                <h3 class="text-lg font-bold leading-snug">${escapeHtml(card.title)}</h3>
+              </div>
+
+              <!-- Description -->
+              <p class="text-xs sm:text-sm leading-relaxed line-clamp-3 ${theme.desc}">
+                ${escapeHtml(card.description || "คลิกปุ่มเปิดลิงก์เพื่อเข้าใช้งานระบบ")}
+              </p>
+            </div>
+
+            <!-- Footer Action & Admin Controls -->
+            <div class="pt-3 border-t border-current/10 flex flex-col gap-2.5">
+              ${state.isAdmin ? `<div class="flex justify-end">${adminControlsHtml}</div>` : ""}
+              <a
+                href="${escapeHtml(safeUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${theme.btn}"
+              >
+                <span>เปิดลิงก์ระบบ</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function sanitizeUrl(url) {
+      if (!url) return "#";
+      const trimmed = url.trim();
+      if (/^javascript:/i.test(trimmed)) return "#";
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "https://" + trimmed;
+    }
+
+    // ==================== ADMIN AUTHENTICATION ====================
+    function updateAdminUI() {
+      const toggleBtn = document.getElementById("adminToggleBtn");
+      const toolbar = document.getElementById("adminToolbar");
+
+      if (state.isAdmin) {
+        toggleBtn.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm";
+        toggleBtn.innerHTML = `<i class="fa-solid fa-unlock"></i><span>Admin Active</span>`;
+        toolbar.classList.remove("hidden");
+      } else {
+        toggleBtn.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700";
+        toggleBtn.innerHTML = `<i class="fa-solid fa-lock text-amber-400"></i><span>Admin Mode</span>`;
+        toolbar.classList.add("hidden");
+      }
+    }
+
+    window.handleAdminAuthClick = async function () {
+      if (state.isAdmin) {
+        // Scroll to toolbar if already logged in
+        document.getElementById("adminToolbar").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const result = await Swal.fire({
+        title: "เข้าสู่ระบบ Admin Mode",
+        html: `
+          <p class="text-sm text-slate-300 mb-3">กรุณากรอกรหัสผ่าน PIN เพื่อจัดการระบบ</p>
+          <input type="password" id="swalAdminPinInput" placeholder="กรอกรหัส PIN" class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 text-center text-lg tracking-widest font-semibold outline-none focus:border-blue-500" />
+          <div class="mt-3 text-right">
+            <button type="button" id="forgotPinBtn" class="text-xs text-blue-400 hover:text-blue-300 underline">
+              ลืมรหัสผ่าน?
+            </button>
+          </div>
+        `,
+        background: "#1e293b",
+        color: "#f8fafc",
+        showCancelButton: true,
+        confirmButtonText: "เข้าสู่ระบบ",
+        cancelButtonText: "ยกเลิก",
+        confirmButtonColor: "#2563eb",
+        cancelButtonColor: "#475569",
+        didOpen: () => {
+          const input = document.getElementById("swalAdminPinInput");
+          input.focus();
+          input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") Swal.clickConfirm();
+          });
+
+          document.getElementById("forgotPinBtn").addEventListener("click", () => {
+            Swal.fire({
+              icon: "info",
+              title: "ลืมรหัสผ่านเข้าใช้งาน?",
+              text: "กรุณาติดต่อ System Admin เพื่อขอรับรหัสผ่านหรือดำเนินการรีเซ็ตสิทธิ์ผู้ดูแลระบบ",
+              background: "#1e293b",
+              color: "#f8fafc",
+              confirmButtonText: "รับทราบ",
+              confirmButtonColor: "#2563eb"
+            });
+          });
+        },
+        preConfirm: () => {
+          const val = document.getElementById("swalAdminPinInput").value.trim();
+          if (!val) {
+            Swal.showValidationMessage("กรุณากรอกรหัสผ่าน");
+            return false;
+          }
+          if (val === state.adminPin || MASTER_KEYS.includes(val)) {
+            return true;
+          }
+          Swal.showValidationMessage("รหัสผ่านไม่ถูกต้อง");
+          return false;
+        }
+      });
+
+      if (result.isConfirmed) {
+        state.isAdmin = true;
+        sessionStorage.setItem("she_ops_admin", "true");
+        updateAdminUI();
+        renderCategoryTabs();
+        renderCards();
+        Toast.fire({ icon: "success", title: "เข้าสู่ระบบ Admin Mode สำเร็จ" });
+      }
+    };
+
+    window.logoutAdmin = function () {
+      state.isAdmin = false;
+      sessionStorage.removeItem("she_ops_admin");
+      updateAdminUI();
+      renderCategoryTabs();
+      renderCards();
+      Toast.fire({ icon: "info", title: "ออกจากระบบ Admin Mode แล้ว" });
+    };
+
+    window.openChangePinModal = async function () {
+      const { value: newPin } = await Swal.fire({
+        title: "เปลี่ยนรหัสผ่าน Admin (PIN)",
+        html: `
+          <p class="text-xs text-slate-300 mb-3">กำหนดรหัสผ่านใหม่สำหรับเข้าใช้งาน Admin Mode (ซิงค์ลง Firebase ทันที)</p>
+          <input type="password" id="swalNewPin1" placeholder="รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 text-sm mb-2.5 outline-none" />
+          <input type="password" id="swalNewPin2" placeholder="ยืนยันรหัสผ่านใหม่อีกครั้ง" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 text-sm outline-none" />
+        `,
+        background: "#1e293b",
+        color: "#f8fafc",
+        showCancelButton: true,
+        confirmButtonText: "บันทึกรหัสผ่านใหม่",
+        cancelButtonText: "ยกเลิก",
+        confirmButtonColor: "#d97706",
+        cancelButtonColor: "#475569",
+        preConfirm: () => {
+          const p1 = document.getElementById("swalNewPin1").value.trim();
+          const p2 = document.getElementById("swalNewPin2").value.trim();
+          if (p1.length < 4) {
+            Swal.showValidationMessage("รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร");
+            return false;
+          }
+          if (p1 !== p2) {
+            Swal.showValidationMessage("รหัสผ่านทั้งสองช่องไม่ตรงกัน");
+            return false;
+          }
+          return p1;
+        }
+      });
+
+      if (newPin) {
+        await update(ref(db, "settings"), {
+          adminPin: newPin,
+          lastUpdated: Date.now()
+        });
+        Toast.fire({ icon: "success", title: "เปลี่ยนรหัสผ่าน Admin เรียบร้อยแล้ว" });
+      }
+    };
+
+    // ==================== CARD CRUD & REORDER ====================
+    function initQuickIconGrid() {
+      const grid = document.getElementById("quickIconGrid");
+      grid.innerHTML = QUICK_ICONS.map(
+        (ic) => `
+          <button
+            type="button"
+            onclick="selectQuickIcon('${ic}')"
+            class="p-2 rounded-lg bg-slate-700/70 hover:bg-blue-600 text-slate-200 hover:text-white flex items-center justify-center text-sm transition-colors"
+            title="${ic}"
+          >
+            <i class="${ic}"></i>
+          </button>
+        `
+      ).join("");
+    }
+
+    window.selectQuickIcon = function (iconClass) {
+      document.getElementById("cardIconInput").value = iconClass;
+      syncIconPreview(iconClass);
+    };
+
+    window.syncIconPreview = function (val) {
+      const el = document.getElementById("iconPreviewEl");
+      el.className = val.trim() || "fa-solid fa-link";
+    };
+
+    window.updateCardPreview = function () {
+      const color = document.getElementById("cardColorInput").value;
+      const box = document.getElementById("iconPreviewBox");
+      const colorMap = {
+        blue: "bg-blue-600 text-white",
+        amber: "bg-amber-500 text-slate-950",
+        emerald: "bg-emerald-600 text-white",
+        rose: "bg-rose-600 text-white",
+        purple: "bg-purple-600 text-white"
+      };
+      box.className = `w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 ${colorMap[color] || colorMap.blue}`;
+    };
+
+    window.openCardModal = function (cardId = null) {
+      if (!state.isAdmin) return;
+
+      if (state.categories.length === 0) {
+        Swal.fire({
+          icon: "warning",
+          title: "ยังไม่มีหมวดหมู่",
+          text: "กรุณาสร้างหมวดหมู่อย่างน้อย 1 หมวดหมู่ก่อนเพิ่มลิงก์ระบบงาน",
+          background: "#1e293b",
+          color: "#f8fafc",
+          confirmButtonColor: "#4f46e5"
+        });
+        return;
+      }
+
+      // Populate category select
+      const catSelect = document.getElementById("cardCategoryInput");
+      catSelect.innerHTML = state.categories
+        .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`)
+        .join("");
+
+      const modal = document.getElementById("cardModal");
+      const titleEl = document.getElementById("cardModalTitle");
+
+      if (cardId) {
+        const card = state.cards.find((c) => c.id === cardId);
+        if (!card) return;
+
+        titleEl.innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-400"></i><span>แก้ไขลิงก์ระบบงาน</span>`;
+        document.getElementById("cardIdInput").value = card.id;
+        document.getElementById("cardTitleInput").value = card.title || "";
+        document.getElementById("cardWorkGroupInput").value = card.workGroup || "";
+        document.getElementById("cardUrlInput").value = card.url || "";
+        document.getElementById("cardDescInput").value = card.description || "";
+        document.getElementById("cardCategoryInput").value = card.categoryId || state.categories[0].id;
+        document.getElementById("cardColorInput").value = card.color || "blue";
+        document.getElementById("cardToneInput").value = card.tone || "light";
+        document.getElementById("cardIconInput").value = card.icon || "fa-solid fa-link";
+        document.getElementById("cardHiddenInput").checked = Boolean(card.hidden);
+      } else {
+        titleEl.innerHTML = `<i class="fa-solid fa-plus-circle text-blue-400"></i><span>เพิ่มลิงก์ระบบงานใหม่</span>`;
+        document.getElementById("cardForm").reset();
+        document.getElementById("cardIdInput").value = "";
+        if (state.activeCategory !== "ALL") {
+          catSelect.value = state.activeCategory;
+        }
+        document.getElementById("cardColorInput").value = "blue";
+        document.getElementById("cardToneInput").value = "light";
+        document.getElementById("cardIconInput").value = "fa-solid fa-link";
+        document.getElementById("cardHiddenInput").checked = false;
+      }
+
+      syncIconPreview(document.getElementById("cardIconInput").value);
+      updateCardPreview();
+      modal.classList.remove("hidden");
+    };
+
+    window.closeCardModal = function () {
+      document.getElementById("cardModal").classList.add("hidden");
+    };
+
+    window.saveCardForm = async function (e) {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+
+      const existingId = document.getElementById("cardIdInput").value;
+      const title = document.getElementById("cardTitleInput").value.trim();
+      const workGroup = document.getElementById("cardWorkGroupInput").value.trim();
+      const url = sanitizeUrl(document.getElementById("cardUrlInput").value);
+      const description = document.getElementById("cardDescInput").value.trim();
+      const categoryId = document.getElementById("cardCategoryInput").value;
+      const color = document.getElementById("cardColorInput").value;
+      const tone = document.getElementById("cardToneInput").value;
+      const icon = document.getElementById("cardIconInput").value.trim() || "fa-solid fa-link";
+      const hidden = document.getElementById("cardHiddenInput").checked;
+
+      let cardId = existingId;
+      let order = 0;
+
+      if (existingId) {
+        const oldCard = state.cards.find((c) => c.id === existingId);
+        order = oldCard ? oldCard.order ?? 0 : 0;
+      } else {
+        cardId = "card_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6);
+        const sameCatCards = state.cards.filter((c) => c.categoryId === categoryId);
+        order = sameCatCards.length > 0 ? Math.max(...sameCatCards.map((c) => c.order ?? 0)) + 1 : 0;
+      }
+
+      const payload = {
+        id: cardId,
+        title,
+        workGroup,
+        url,
+        description,
+        categoryId,
+        color,
+        tone,
+        icon,
+        hidden,
+        order
+      };
+
+      await set(ref(db, `cards/${cardId}`), payload);
+      await touchLastUpdated();
+      closeCardModal();
+      Toast.fire({
+        icon: "success",
+        title: existingId ? "อัปเดตการ์ดเรียบร้อยแล้ว" : "เพิ่มลิงก์ระบบงานเรียบร้อยแล้ว"
+      });
+    };
+
+    window.toggleCardVisibility = async function (cardId) {
+      if (!state.isAdmin) return;
+      const card = state.cards.find((c) => c.id === cardId);
+      if (!card) return;
+
+      const nextHidden = !card.hidden;
+      await update(ref(db, `cards/${cardId}`), { hidden: nextHidden });
+      await touchLastUpdated();
+      Toast.fire({
+        icon: "info",
+        title: nextHidden ? "ซ่อนการ์ดชั่วคราวแล้ว" : "เปิดแสดงการ์ดแล้ว"
+      });
+    };
+
+    window.moveCard = async function (cardId, direction) {
+      if (!state.isAdmin) return;
+      const target = state.cards.find((c) => c.id === cardId);
+      if (!target) return;
+
+      // Get all cards in the same category sorted by order
+      const groupCards = state.cards
+        .filter((c) => c.categoryId === target.categoryId)
+        .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+
+      const idx = groupCards.findIndex((c) => c.id === cardId);
+      const swapIdx = idx + direction;
+      if (idx < 0 || swapIdx < 0 || swapIdx >= groupCards.length) return;
+
+      // Swap positions
+      [groupCards[idx], groupCards[swapIdx]] = [groupCards[swapIdx], groupCards[idx]];
+
+      // Normalize order indices in Firebase
+      const updates = {};
+      groupCards.forEach((c, i) => {
+        updates[`cards/${c.id}/order`] = i;
+      });
+      updates["settings/lastUpdated"] = Date.now();
+
+      await update(ref(db), updates);
+    };
+
+    window.deleteCardConfirm = async function (cardId) {
+      if (!state.isAdmin) return;
+      const card = state.cards.find((c) => c.id === cardId);
+      if (!card) return;
+
+      const res = await Swal.fire({
+        icon: "warning",
+        title: "ยืนยันการลบการ์ด?",
+        text: `ต้องการลบ "${card.title}" ออกจากระบบใช่หรือไม่?`,
+        background: "#1e293b",
+        color: "#f8fafc",
+        showCancelButton: true,
+        confirmButtonText: "ลบการ์ด",
+        cancelButtonText: "ยกเลิก",
+        confirmButtonColor: "#e11d48",
+        cancelButtonColor: "#475569"
+      });
+
+      if (res.isConfirmed) {
+        await remove(ref(db, `cards/${cardId}`));
+        await touchLastUpdated();
+        Toast.fire({ icon: "success", title: "ลบการ์ดเรียบร้อยแล้ว" });
+      }
+    };
+
+    // ==================== CATEGORY MANAGEMENT ====================
+    window.openCategoryModal = function () {
+      if (!state.isAdmin) return;
+      renderCategoryManageList();
+      document.getElementById("categoryModal").classList.remove("hidden");
+    };
+
+    window.closeCategoryModal = function () {
+      document.getElementById("categoryModal").classList.add("hidden");
+    };
+
+    function renderCategoryManageList() {
+      const list = document.getElementById("categoryManageList");
+      if (!list) return;
+
+      if (state.categories.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">ยังไม่มีหมวดหมู่ในระบบ</p>`;
+        return;
+      }
+
+      list.innerHTML = state.categories
+        .map((cat, idx) => {
+          const count = state.cards.filter((c) => c.categoryId === cat.id).length;
+          return `
+            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-800/90 border border-slate-700">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-6 h-6 rounded-lg bg-slate-700 text-slate-300 text-xs font-semibold flex items-center justify-center shrink-0">
+                  ${idx + 1}
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-white truncate">${escapeHtml(cat.name)}</p>
+                  <p class="text-xs text-slate-400">จำนวนลิงก์ทั้งหมด: ${count} รายการ</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onclick="moveCategory('${escapeHtml(cat.id)}', -1)"
+                  ${idx === 0 ? "disabled" : ""}
+                  class="p-2 rounded-lg bg-slate-700/70 hover:bg-slate-600 disabled:opacity-30 text-slate-200 text-xs"
+                  title="เลื่อนขึ้น"
+                >
+                  <i class="fa-solid fa-arrow-up"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="moveCategory('${escapeHtml(cat.id)}', 1)"
+                  ${idx === state.categories.length - 1 ? "disabled" : ""}
+                  class="p-2 rounded-lg bg-slate-700/70 hover:bg-slate-600 disabled:opacity-30 text-slate-200 text-xs"
+                  title="เลื่อนลง"
+                >
+                  <i class="fa-solid fa-arrow-down"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="editCategoryName('${escapeHtml(cat.id)}')"
+                  class="p-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs"
+                  title="แก้ไขชื่อหมวดหมู่"
+                >
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteCategory('${escapeHtml(cat.id)}')"
+                  class="p-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 text-xs"
+                  title="ลบหมวดหมู่"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.addNewCategory = async function (e) {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+
+      const input = document.getElementById("newCategoryNameInput");
+      const name = input.value.trim();
+      if (!name) return;
+
+      const id = "cat_" + Date.now() + "_" + Math.random().toString(36).substring(2, 5);
+      const order = state.categories.length;
+
+      await set(ref(db, `categories/${id}`), { id, name, order });
+      await touchLastUpdated();
+      input.value = "";
+      Toast.fire({ icon: "success", title: "เพิ่มหมวดหมู่เรียบร้อยแล้ว" });
+    };
+
+    window.moveCategory = async function (catId, direction) {
+      if (!state.isAdmin) return;
+      const arr = [...state.categories];
+      const idx = arr.findIndex((c) => c.id === catId);
+      const swapIdx = idx + direction;
+      if (idx < 0 || swapIdx < 0 || swapIdx >= arr.length) return;
+
+      [arr[idx], arr[swapIdx]] = [arr[swapIdx], arr[idx]];
+
+      const updates = {};
+      arr.forEach((c, i) => {
+        updates[`categories/${c.id}/order`] = i;
+      });
+      updates["settings/lastUpdated"] = Date.now();
+
+      await update(ref(db), updates);
+    };
+
+    window.editCategoryName = async function (catId) {
+      if (!state.isAdmin) return;
+      const cat = state.categories.find((c) => c.id === catId);
+      if (!cat) return;
+
+      const { value: newName } = await Swal.fire({
+        title: "แก้ไขชื่อหมวดหมู่",
+        input: "text",
+        inputValue: cat.name,
+        inputAttributes: {
+          class: "bg-white text-slate-900"
+        },
+        background: "#1e293b",
+        color: "#f8fafc",
+        showCancelButton: true,
+        confirmButtonText: "บันทึกชื่อใหม่",
+        cancelButtonText: "ยกเลิก",
+        confirmButtonColor: "#4f46e5",
+        cancelButtonColor: "#475569",
+        inputValidator: (val) => {
+          if (!val || !val.trim()) return "กรุณาระบุชื่อหมวดหมู่";
+        }
+      });
+
+      if (newName && newName.trim() !== cat.name) {
+        await update(ref(db, `categories/${catId}`), { name: newName.trim() });
+        await touchLastUpdated();
+        Toast.fire({ icon: "success", title: "แก้ไขชื่อหมวดหมู่แล้ว" });
+      }
+    };
+
+    window.deleteCategory = async function (catId) {
+      if (!state.isAdmin) return;
+      const cat = state.categories.find((c) => c.id === catId);
+      if (!cat) return;
+
+      // Prevent deletion if cards still exist in this category
+      const cardsInCat = state.cards.filter((c) => c.categoryId === catId);
+      if (cardsInCat.length > 0) {
+        await Swal.fire({
+          icon: "error",
+          title: "ไม่สามารถลบหมวดหมู่นี้ได้",
+          text: `ยังมีลิงก์ระบบงานอยู่ในหมวดหมู่ "${cat.name}" จำนวน ${cardsInCat.length} รายการ กรุณาย้ายหรือลบการ์ดออกให้หมดก่อน`,
+          background: "#1e293b",
+          color: "#f8fafc",
+          confirmButtonText: "เข้าใจแล้ว",
+          confirmButtonColor: "#2563eb"
+        });
+        return;
+      }
+
+      const confirmRes = await Swal.fire({
+        icon: "warning",
+        title: "ยืนยันการลบหมวดหมู่?",
+        text: `ต้องการลบหมวดหมู่ "${cat.name}" ใช่หรือไม่?`,
+        background: "#1e293b",
+        color: "#f8fafc",
+        showCancelButton: true,
+        confirmButtonText: "ลบหมวดหมู่",
+        cancelButtonText: "ยกเลิก",
+        confirmButtonColor: "#e11d48",
+        cancelButtonColor: "#475569"
+      });
+
+      if (confirmRes.isConfirmed) {
+        await remove(ref(db, `categories/${catId}`));
+        await touchLastUpdated();
+        Toast.fire({ icon: "success", title: "ลบหมวดหมู่เรียบร้อยแล้ว" });
+      }
+    };
+
+    // ==================== BACKUP, RESTORE & CLEAR ALL CARDS ====================
+    window.exportBackupJson = function () {
+      if (!state.isAdmin) return;
+
+      const backupPayload = {
+        app: "Smart Home Operations Hub",
+        exportedAt: new Date().toISOString(),
+        categories: state.categories,
+        cards: state.cards,
+        tokens: state.tokens
+      };
+
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `smarthome-ops-hub-backup-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      Toast.fire({ icon: "success", title: "ดาวน์โหลดไฟล์สำรองข้อมูล (.json) สำเร็จ" });
+    };
+
+    window.importBackupJson = function (event) {
+      if (!state.isAdmin) return;
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || (!Array.isArray(parsed.categories) && typeof parsed.categories !== "object")) {
+            throw new Error("รูปแบบไฟล์สำรองข้อมูลไม่ถูกต้อง");
+          }
+
+          const confirmRes = await Swal.fire({
+            icon: "question",
+            title: "ยืนยันการกู้คืนข้อมูล?",
+            text: "ข้อมูลหมวดหมู่ การ์ดระบบงาน และ Token ปัจจุบันจะถูกแทนที่ด้วยข้อมูลจากไฟล์สำรอง",
+            background: "#1e293b",
+            color: "#f8fafc",
+            showCancelButton: true,
+            confirmButtonText: "กู้คืนข้อมูลทันที",
+            cancelButtonText: "ยกเลิก",
+            confirmButtonColor: "#0d9488",
+            cancelButtonColor: "#475569"
+          });
+
+          if (!confirmRes.isConfirmed) return;
+
+          // Normalize categories object
+          const catsObj = {};
+          const catList = Array.isArray(parsed.categories)
+            ? parsed.categories
+            : Object.values(parsed.categories || {});
+          catList.forEach((c, idx) => {
+            const cid = c.id || `cat_${idx}_${Date.now()}`;
+            catsObj[cid] = { id: cid, name: c.name || "หมวดหมู่", order: c.order ?? idx };
+          });
+
+          // Normalize cards object
+          const cardsObj = {};
+          const cardList = Array.isArray(parsed.cards)
+            ? parsed.cards
+            : Object.values(parsed.cards || {});
+          cardList.forEach((c, idx) => {
+            const id = c.id || `card_${idx}_${Date.now()}`;
+            cardsObj[id] = {
+              id,
+              title: c.title || "ไม่มีชื่อ",
+              description: c.description || "",
+              url: sanitizeUrl(c.url),
+              categoryId: c.categoryId || Object.keys(catsObj)[0] || "",
+              workGroup: c.workGroup || "",
+              icon: c.icon || "fa-solid fa-link",
+              color: c.color || "blue",
+              tone: c.tone || "light",
+              hidden: Boolean(c.hidden),
+              order: c.order ?? idx
+            };
+          });
+
+          // Normalize tokens object
+          const tokensObj = {};
+          const tokenList = Array.isArray(parsed.tokens)
+            ? parsed.tokens
+            : Object.values(parsed.tokens || {});
+          tokenList.forEach((t, idx) => {
+            const tid = t.id || `tok_${idx}_${Date.now()}`;
+            tokensObj[tid] = { ...t, id: tid };
+          });
+
+          await update(ref(db), {
+            categories: catsObj,
+            cards: Object.keys(cardsObj).length > 0 ? cardsObj : null,
+            tokens: Object.keys(tokensObj).length > 0 ? tokensObj : null,
+            "settings/lastUpdated": Date.now()
+          });
+
+          Toast.fire({ icon: "success", title: "กู้คืนข้อมูลจากไฟล์สำเร็จ" });
+        } catch (err) {
+          Swal.fire({
+            icon: "error",
+            title: "กู้คืนข้อมูลไม่สำเร็จ",
+            text: err.message || "ไฟล์ JSON ไม่ถูกต้อง",
+            background: "#1e293b",
+            color: "#f8fafc"
+          });
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    window.clearAllCardsConfirm = async function () {
+      if (!state.isAdmin) return;
+
+      const res = await Swal.fire({
+        icon: "warning",
+        title: "ล้างข้อมูลการ์ดทั้งหมด?",
+        text: "การ์ดลิงก์ระบบงานทั้งหมดจะถูกลบออก (หมวดหมู่และรหัสผ่าน Admin จะยังคงอยู่ครบถ้วน)",
+        background: "#1e293b",
+        color: "#f8fafc",
+        showCancelButton: true,
+        confirmButtonText: "ยืนยันล้างการ์ดทั้งหมด",
+        cancelButtonText: "ยกเลิก",
+        confirmButtonColor: "#e11d48",
+        cancelButtonColor: "#475569"
+      });
+
+      if (res.isConfirmed) {
+        await remove(ref(db, "cards"));
+        await touchLastUpdated();
+        Toast.fire({ icon: "success", title: "ล้างข้อมูลการ์ดทั้งหมดเรียบร้อยแล้ว" });
+      }
+    };
+
+    // ==================== GEN TOKEN FOR USERS (ADMIN MODE) ====================
+    window.openTokenModal = function () {
+      if (!state.isAdmin) return;
+      renderIssuedTokensList();
+      document.getElementById("tokenModal").classList.remove("hidden");
+    };
+
+    window.closeTokenModal = function () {
+      document.getElementById("tokenModal").classList.add("hidden");
+    };
+
+    function createSecureTokenString(format) {
+      const array = new Uint8Array(16);
+      crypto.getRandomValues(array);
+      const hex = Array.from(array, (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+
+      if (format === "UUID") {
+        if (crypto.randomUUID) return crypto.randomUUID().toUpperCase();
+        return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-A${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+      }
+      if (format === "HEX") {
+        return hex;
+      }
+      // Default: SH-XXXX-XXXX-XXXX
+      return `SH-${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
+    }
+
+    window.generateUserToken = async function (e) {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+
+      const userName = document.getElementById("tokenUserNameInput").value.trim();
+      const role = document.getElementById("tokenRoleInput").value;
+      const expiryDays = parseInt(document.getElementById("tokenExpiryInput").value, 10);
+      const format = document.getElementById("tokenFormatInput").value;
+
+      if (!userName) return;
+
+      const tokenValue = createSecureTokenString(format);
+      const now = Date.now();
+      const expiresAt = expiryDays > 0 ? now + expiryDays * 24 * 60 * 60 * 1000 : null;
+      const tokenId = "tok_" + now + "_" + Math.random().toString(36).substring(2, 6);
+
+      const tokenObj = {
+        id: tokenId,
+        token: tokenValue,
+        userName,
+        role,
+        createdAt: now,
+        expiresAt,
+        active: true
+      };
+
+      await set(ref(db, `tokens/${tokenId}`), tokenObj);
+      await touchLastUpdated();
+
+      // Show highlight box
+      document.getElementById("latestTokenOwner").textContent = `${userName} (${role})`;
+      document.getElementById("latestTokenValue").textContent = tokenValue;
+      document.getElementById("latestGeneratedTokenBox").classList.remove("hidden");
+      document.getElementById("tokenUserNameInput").value = "";
+
+      Toast.fire({ icon: "success", title: "สร้าง Token สำหรับผู้ใช้งานสำเร็จ" });
+    };
+
+    function renderIssuedTokensList() {
+      const listEl = document.getElementById("issuedTokensList");
+      const countBadge = document.getElementById("tokenCountBadge");
+      if (!listEl || !countBadge) return;
+
+      countBadge.textContent = state.tokens.length;
+
+      if (state.tokens.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6 bg-slate-800/40 rounded-xl border border-slate-800">ยังไม่มีรายการ Token ที่ออกให้ผู้ใช้งาน</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.tokens
+        .map((t) => {
+          const isExpired = t.expiresAt && Date.now() > t.expiresAt;
+          const isActive = t.active !== false && !isExpired;
+          const expiryText = t.expiresAt
+            ? `หมดอายุ: ${new Date(t.expiresAt).toLocaleDateString("th-TH")}`
+            : "ไม่มีวันหมดอายุ";
+
+          let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ใช้งานได้</span>`;
+          if (isExpired) {
+            statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">หมดอายุ</span>`;
+          } else if (t.active === false) {
+            statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">ระงับชั่วคราว</span>`;
+          }
+
+          return `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-slate-800/90 border border-slate-700/80">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-sm font-semibold text-white">${escapeHtml(t.userName)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-700 text-slate-300 text-[11px]">${escapeHtml(t.role || "User")}</span>
+                  ${statusBadge}
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+                  <code class="text-emerald-300 font-mono bg-slate-950/70 px-2 py-0.5 rounded select-all">${escapeHtml(t.token)}</code>
+                  <span>${expiryText}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                <button
+                  type="button"
+                  onclick="copyTextToClipboard('${escapeHtml(t.token)}', 'คัดลอก Token แล้ว')"
+                  class="p-2 rounded-lg bg-slate-700 hover:bg-emerald-600 text-slate-200 hover:text-white text-xs transition-colors"
+                  title="คัดลอก Token"
+                >
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyTokenAccessUrl('${escapeHtml(t.token)}')"
+                  class="p-2 rounded-lg bg-slate-700 hover:bg-blue-600 text-slate-200 hover:text-white text-xs transition-colors"
+                  title="คัดลอกลิงก์พร้อม Token"
+                >
+                  <i class="fa-solid fa-link"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleTokenStatus('${escapeHtml(t.id)}')"
+                  class="p-2 rounded-lg bg-slate-700 hover:bg-amber-600 text-slate-200 hover:text-white text-xs transition-colors"
+                  title="${t.active === false ? "เปิดใช้งาน Token" : "ระงับ Token ชั่วคราว"}"
+                >
+                  <i class="fa-solid ${t.active === false ? "fa-toggle-off text-amber-400" : "fa-toggle-on text-emerald-400"}"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteUserToken('${escapeHtml(t.id)}')"
+                  class="p-2 rounded-lg bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs transition-colors"
+                  title="ลบ Token"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.toggleTokenStatus = async function (tokenId) {
+      if (!state.isAdmin) return;
+      const t = state.tokens.find((item) => item.id === tokenId);
+      if (!t) return;
+      const nextActive = t.active === false ? true : false;
+      await update(ref(db, `tokens/${tokenId}`), { active: nextActive });
+      await touchLastUpdated();
+      Toast.fire({
+        icon: "info",
+        title: nextActive ? "เปิดใช้งาน Token แล้ว" : "ระงับ Token ชั่วคราวแล้ว"
+      });
+    };
+
+    window.deleteUserToken = async function (tokenId) {
+      if (!state.isAdmin) return;
+      const res = await Swal.fire({
+        icon: "warning",
+        title: "ยืนยันการลบ Token?",
+        text: "ผู้ใช้งานที่ถือ Token นี้จะไม่สามารถใช้ยืนยันตัวตนได้อีก",
+        background: "#1e293b",
+        color: "#f8fafc",
+        showCancelButton: true,
+        confirmButtonText: "ลบ Token",
+        cancelButtonText: "ยกเลิก",
+        confirmButtonColor: "#e11d48",
+        cancelButtonColor: "#475569"
+      });
+
+      if (res.isConfirmed) {
+        await remove(ref(db, `tokens/${tokenId}`));
+        await touchLastUpdated();
+        Toast.fire({ icon: "success", title: "ลบ Token เรียบร้อยแล้ว" });
+      }
+    };
+
+    window.copyTextToClipboard = async function (text, successMsg = "คัดลอกเรียบร้อยแล้ว") {
+      try {
+        await navigator.clipboard.writeText(text);
+        Toast.fire({ icon: "success", title: successMsg });
+      } catch {
+        Toast.fire({ icon: "error", title: "ไม่สามารถคัดลอกอัตโนมัติได้" });
+      }
+    };
+
+    window.copyTokenAccessUrl = function (token) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("token", token);
+      copyTextToClipboard(url.toString(), "คัดลอกลิงก์แนบ Token เรียบร้อยแล้ว");
+    };
+
+    // ==================== INITIALIZE UI ON LOAD ====================
+    initQuickIconGrid();
+    updateViewToggleButtons();
+    updateAdminUI();
+  </script>
+</body>
+</html>
